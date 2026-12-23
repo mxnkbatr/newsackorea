@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 
-/** newsac.mn's stage dust, in red on white: drifts behind the desktop opening, stops when nobody sees it */
+/** newsac.mn's stage dust: drifts over the desktop opening, stops when nobody sees it */
 export function Motes() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -29,7 +29,7 @@ export function Motes() {
         if (m.y < -10 || m.x < -10 || m.x > w + 10) Object.assign(m, spawn(h + 10))
         ctx.beginPath()
         ctx.arc(m.x, m.y, m.r, 0, 6.29)
-        ctx.fillStyle = `rgba(227, 27, 35, ${m.a * (0.6 + 0.4 * Math.sin(m.tw))})`
+        ctx.fillStyle = `rgba(255, 150, 140, ${m.a * (0.6 + 0.4 * Math.sin(m.tw))})`
         ctx.fill()
       }
       raf = requestAnimationFrame(draw)

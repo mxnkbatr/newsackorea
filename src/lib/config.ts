@@ -6,12 +6,12 @@ export const SITE = {
 
 /** Sections, in menu order. The slug is stored with each story, so rename labels freely but keep slugs. */
 export const CATEGORIES = [
-  { slug: 'entertainment', label: '연예' },
-  { slug: 'kpop', label: 'K-POP' },
-  { slug: 'hiphop', label: '힙합' },
-  { slug: 'style', label: '스타일' },
-  { slug: 'sports', label: '스포츠' },
-  { slug: 'mongolia', label: '몽골' },
+  { slug: 'entertainment', label: '연예', about: '드라마, 예능, 영화와 지금 화제인 스타 소식' },
+  { slug: 'kpop', label: 'K-POP', about: '컴백, 차트, 무대와 투어 소식' },
+  { slug: 'hiphop', label: '힙합', about: '국내외 래퍼와 새 앨범, 공연 소식' },
+  { slug: 'style', label: '스타일', about: '패션, 뷰티와 지금 뜨는 브랜드' },
+  { slug: 'sports', label: '스포츠', about: '경기장 안팎의 선수 이야기' },
+  { slug: 'mongolia', label: '몽골', about: '몽골 현지에서 전하는 문화와 연예 소식' },
 ] as const
 
 /** Sections in the bottom menu on phones, after 뉴스. The others are in the full menu. */
@@ -20,6 +20,7 @@ export const DOCK = ['entertainment', 'kpop', 'hiphop', 'mongolia']
 export const categoryLabel = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.label ?? ''
 export const isCategory = (slug: string) => CATEGORIES.some((c) => c.slug === slug)
 
-export const PAGE_SIZE = 19
+/** Full rows of three */
+export const PAGE_SIZE = 18
 /** Stories an editor can pin to the top of the home page: 1 big + 2, like newsac.mn. */
 export const FRONT_SIZE = 3

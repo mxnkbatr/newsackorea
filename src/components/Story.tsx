@@ -10,7 +10,7 @@ type Heading = 'h2' | 'h3'
 
 export function Photo({ story, sizes, eager }: { story: ArticleCard; sizes: string; eager?: boolean }) {
   return (
-    <span className="photo">
+    <span className={isSafeImage(story.cover_url) ? 'photo' : 'photo is-plain'}>
       {isSafeImage(story.cover_url) ? (
         <Image src={story.cover_url} alt="" fill sizes={sizes} fetchPriority={eager ? 'high' : undefined} />
       ) : (

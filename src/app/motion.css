@@ -21,7 +21,7 @@ html[data-intro=open] .splash-stage { opacity: 0; transform: scale(1.08); }
 .splash-mark small { font-size: 0.95rem; font-weight: 650; color: var(--soft); opacity: 0; animation: fade-in 0.5s 1.25s ease-out forwards; }
 
 /* The page holds its own entrance until the curtain moves */
-html[data-intro=play] :is(.masthead p, .masthead time, .hot-grid > *, .featured, .rings a, .dock, .dock a) { animation-name: none; }
+html[data-intro=play] :is(.stage p, .stage a, .featured, .rings a, .dock, .dock a) { animation-name: none; }
 
 /* Between pages */
 .page-flash { position: fixed; inset: 0; z-index: 90; pointer-events: none; transform-origin: top; background: linear-gradient(180deg, var(--red), transparent 70%); opacity: 0; }
@@ -40,12 +40,10 @@ html[data-intro=play] :is(.masthead p, .masthead time, .hot-grid > *, .featured,
 [data-reveal=in] :is(.rail, .fresh) > :nth-child(n + 5) { transition-delay: 0.32s; }
 
 /* Opening of the home page */
-.masthead p, .masthead time, .hot-grid > * { animation: rise-from 0.9s var(--ease-out) backwards; }
-.masthead time, .hot-grid > :nth-child(2) { animation-delay: 0.12s; }
-.hot-grid > :nth-child(3) { animation-delay: 0.22s; }
-.hot-grid > :first-child img { animation: cine-zoom 14s var(--ease) infinite alternate; }
-.hot { position: relative; isolation: isolate; }
-.motes { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw) -3rem; width: 100vw; height: calc(100% + 3rem); pointer-events: none; }
+.stage p, .stage a { animation: rise-from 0.9s var(--ease-out) backwards; }
+.stage a { animation-delay: 0.16s; }
+.stage img { animation: cine-zoom 20s var(--ease) infinite alternate; }
+.motes { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* A light runs over the photo story under the cursor */
 .over::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.2) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
@@ -55,7 +53,7 @@ html[data-intro=play] :is(.masthead p, .masthead time, .hot-grid > *, .featured,
   .cursor-glow.on { opacity: 1; }
   .over:hover::before { transform: translateX(120%); transition: transform 0.8s var(--ease); }
   .over, .rail .card, .cards .card, .fresh .row { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.2s; }
-  .over:hover, .wide .card:hover, .cards .card:hover, .fresh .row:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(120 20 26 / 0.16); }
+  .over:hover, .rail .card:hover, .cards .card:hover, .fresh .row:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(120 20 26 / 0.16); }
   .logo { transition: transform 0.35s var(--ease); }
   .brand:hover .logo { transform: rotate(-6deg) scale(1.08); }
 }

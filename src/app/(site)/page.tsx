@@ -8,7 +8,9 @@ import { store } from '@/lib/store'
 import { date } from '@/lib/time'
 
 export const revalidate = 60
-const DAY = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'long' })
+const ROW = 4
+/** Phones have no stage, so they get one empty pixel instead of the picture */
+const NOTHING = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 export const metadata = { alternates: { canonical: '/' } }
 
 const Head = ({ title, href }: { title: string; href: string }) => (
@@ -21,8 +23,8 @@ const Head = ({ title, href }: { title: string; href: string }) => (
 export default async function Home() {
   const [picked, latest, ...bySection] = await Promise.all([
     store.front(),
-    store.list({ limit: 12 }),
-    ...CATEGORIES.map((c) => store.list({ category: c.slug, limit: 4 + FRONT_SIZE })),
+    store.list({ limit: 36 }),
+    ...CATEGORIES.map((c) => store.list({ category: c.slug, limit: ROW + FRONT_SIZE + 5 })),
   ])
   if (!latest.length) {
     return (
@@ -33,15 +35,22 @@ export default async function Home() {
     )
   }
 
-  const today = new Date()
-  // Editors' picks first; the newest stories fill any slots they left open
-  const hot = [...picked, ...latest.filter((a) => !picked.some((p) => p.id === a.id))].slice(0, FRONT_SIZE)
-  const fresh = latest.filter((a) => !hot.some((h) => h.id === a.id)).slice(0, 5)
-  // Desktop: two sections side by side, then one across the page, and so on; never half a row
-  // Stories already at the top go to the back of their section, so the page does not repeat itself
-  const isHot = (a: { id: number }) => hot.some((h) => h.id === a.id)
-  const sections = CATEGORIES.map((c, i) => ({ ...c, stories: [...bySection[i].filter((a) => !isHot(a)), ...bySection[i].filter(isHot)].slice(0, 4) })).filter((s) => s.stories.length)
-  const wide = (i: number) => i % 3 === 2 || (i % 3 === 0 && i === sections.length - 1)
+  // Editors' picks first; the newest stories fill any slots they left open, those with a photo before the rest
+  const pictured = (a: { cover_url: string }) => isSafeImage(a.cover_url)
+  const others = latest.filter((a) => !picked.some((p) => p.id === a.id))
+  const hot = [...picked, ...others.filter(pictured), ...others.filter((a) => !pictured(a))].slice(0, FRONT_SIZE)
+  const used = new Set(hot.map((a) => a.id))
+  const unused = (rows: typeof latest, n: number) => {
+    const next = rows.filter((a) => !used.has(a.id)).slice(0, n)
+    for (const a of next) used.add(a.id)
+    return next
+  }
+  const fresh = unused(latest, 5)
+  // Every row is full and no story appears twice: a section gets its own row once it has four more stories to show
+  const sections = CATEGORIES.map((c, i) => ({ ...c, stories: bySection[i].filter((a) => !used.has(a.id)).length >= ROW ? unused(bySection[i], ROW) : [] })).filter((s) => s.stories.length)
+  const left = latest.filter((a) => !used.has(a.id))
+  const more = left.slice(0, Math.min(2 * ROW, left.length - (left.length % ROW)))
+  const rings = CATEGORIES.flatMap((c, i) => (bySection[i].length ? [{ ...c, story: bySection[i].find(pictured) ?? bySection[i][0] }] : []))
 
   return (
     <>
@@ -54,19 +63,28 @@ export default async function Home() {
         </Link>
         <Featured slides={hot.map((a) => ({ id: a.id, title: a.title, cover: isSafeImage(a.cover_url) ? a.cover_url : '', label: categoryLabel(a.category), time: date(a.published_at!) }))} />
         <nav className="rings" aria-label="섹션별 최신">
-          {sections.map((s) => (
-            <Link key={s.slug} href={`/section/${s.slug}`}><span className="ring"><Photo story={s.stories[0]} sizes="72px" /></span>{s.label}</Link>
+          {rings.map((s) => (
+            <Link key={s.slug} href={`/section/${s.slug}`}><span className="ring"><Photo story={s.story} sizes="72px" /></span>{s.label}</Link>
           ))}
         </nav>
       </div>
 
-      {/* Desktop: the name of the beat in one line, then straight into the news */}
-      <section className="wrap hot" aria-label="주요 뉴스">
+      {/* newsac.mn's stage, desktop only */}
+      <section className="stage" aria-label="Newsac Korea">
+        <picture>
+          <source media="(max-width: 760px)" srcSet={NOTHING} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/stage.webp" alt="" width={1400} height={933} fetchPriority="high" />
+        </picture>
         <Motes />
-        <div className="masthead">
-          <p>연예. K-POP. 힙합.</p>
-          <time dateTime={new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(today)}>{DAY.format(today)}</time>
+        <div className="wrap">
+          <p>연예.<br />K-POP.<br />힙합.</p>
+          <Link href="/section/latest">뉴스 보기</Link>
         </div>
+      </section>
+
+      <section className="wrap block hot">
+        <Head title="주요 뉴스" href="/section/latest" />
         <div className="hot-grid" data-n={hot.length}>
           {hot.map((a, i) => <Over key={a.id} story={a} summary={i === 0} sizes={i ? '(min-width: 1600px) 580px, 500px' : '(min-width: 1600px) 930px, 820px'} />)}
         </div>
@@ -83,14 +101,18 @@ export default async function Home() {
         </section>
       )}
 
-      <div className="wrap sections">
-        {sections.map((s, i) => (
-          <section key={s.slug} className={wide(i) ? 'block wide' : 'block'}>
-            <Head title={s.label} href={`/section/${s.slug}`} />
-            <div className="rail">{s.stories.map((a) => <Card key={a.id} story={a} />)}</div>
-          </section>
-        ))}
-      </div>
+      {sections.map((s) => (
+        <section key={s.slug} className="wrap block">
+          <Head title={s.label} href={`/section/${s.slug}`} />
+          <div className="rail">{s.stories.map((a) => <Card key={a.id} story={a} />)}</div>
+        </section>
+      ))}
+      {more.length > 0 && (
+        <section className="wrap block">
+          <Head title="더 많은 뉴스" href="/section/latest" />
+          <div className="rail">{more.map((a) => <Card key={a.id} story={a} />)}</div>
+        </section>
+      )}
     </>
   )
 }
