@@ -42,7 +42,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <p>{SITE.description}</p>
           </div>
           <nav aria-label="하단 메뉴">
+            <b>뉴스</b>
             {CATEGORIES.map((c) => <Link key={c.slug} href={`/section/${c.slug}`}>{c.label}</Link>)}
+          </nav>
+          <nav aria-label="소셜">
+            <b>소셜</b>
+            <a href="https://www.instagram.com/newsackorea/" target="_blank" rel="noreferrer">Instagram @newsackorea</a>
             <a href="/rss.xml">RSS</a>
           </nav>
           <small>© {new Date().getFullYear()} {SITE.name}. 무단 전재 및 재배포를 금합니다.</small>

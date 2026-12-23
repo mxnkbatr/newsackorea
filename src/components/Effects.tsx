@@ -41,7 +41,7 @@ export function Effects() {
   useEffect(() => {
     if (calm()) return
     // Only what is still below the screen is hidden: nothing already visible blinks, and no script means no hiding
-    const below = [...document.querySelectorAll<HTMLElement>('#main .block, #main .cards > .card, .foot-in')].filter((el) => el.getBoundingClientRect().top > innerHeight)
+    const below = [...document.querySelectorAll<HTMLElement>('#main .block, #main .cards > .card, #main .others > .row, .foot-in')].filter((el) => el.getBoundingClientRect().top > innerHeight)
     const timers: ReturnType<typeof setTimeout>[] = []
     const seen = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { Body } from '@/components/Body'
 import { Share } from '@/components/Share'
-import { Card, Row } from '@/components/Story'
+import { Row } from '@/components/Story'
 import { SITE, categoryLabel } from '@/lib/config'
 import { isSafeImage } from '@/lib/body'
 import { store } from '@/lib/store'
@@ -35,10 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Story({ params }: Props) {
   const a = await load((await params).id)
   const cover = isSafeImage(a.cover_url) ? a.cover_url : ''
-  const [same, latest] = await Promise.all([store.list({ category: a.category, limit: 5 }), store.list({ limit: 11 })])
-  const more = same.filter((x) => x.id !== a.id).slice(0, 4)
-  // Beside the text on wide screens; stories already offered under it are left out
-  const side = latest.filter((x) => x.id !== a.id && !more.some((m) => m.id === x.id)).slice(0, 5)
+  const [same, latest] = await Promise.all([store.list({ category: a.category, limit: 5 }), store.list({ limit: 9 })])
+  // Same section first, then the newest from the rest, so the list is never a lone card
+  const near = same.filter((x) => x.id !== a.id)
+  const others = [...near, ...latest.filter((x) => x.id !== a.id && !near.some((n) => n.id === x.id))].slice(0, 4)
   const edited = Date.parse(a.updated_at) - Date.parse(a.published_at!) > 60_000
   const ld = {
     '@context': 'https://schema.org',
@@ -57,38 +57,33 @@ export default async function Story({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <article className="story" data-cover={cover ? '' : undefined}>
         <header>
-          {cover && <span className="photo"><Image src={cover} alt={a.cover_caption} fill sizes="(max-width: 760px) 150vw, 830px" preload /></span>}
+          {cover && <span className="photo"><Image src={cover} alt={a.cover_caption} fill sizes="(max-width: 760px) 150vw, 100vw" preload /></span>}
           <div className="col">
-            <p className="kicker"><Link href={`/section/${a.category}`}>{categoryLabel(a.category)}</Link><time dateTime={a.published_at!}>{stamp(a.published_at!).slice(0, 10)}</time></p>
+            <p className="kicker"><Link href={`/section/${a.category}`}>{categoryLabel(a.category)}</Link><time dateTime={a.published_at!}>{stamp(a.published_at!)}</time></p>
             <h1>{a.title}</h1>
           </div>
-          {cover && a.cover_caption && <p className="credit">사진: {a.cover_caption}</p>}
-          {a.summary && <p className="stand">{a.summary}</p>}
         </header>
         <div className="text">
-          <div className="byline">
-            <span>
+          {a.summary && <p className="stand">{a.summary}</p>}
+          <Body text={a.body} />
+          <footer className="end">
+            <p>
               {a.author && <b>{a.author}</b>}
               <span>입력 <time dateTime={a.published_at!}>{stamp(a.published_at!)}</time></span>
               {edited && <span>수정 <time dateTime={a.updated_at}>{stamp(a.updated_at)}</time></span>}
-            </span>
-            <Share title={a.title} />
-          </div>
-          <Body text={a.body} />
+            </p>
+            {cover && a.cover_caption && <p>사진: {a.cover_caption}</p>}
+            <p>© {SITE.name}. 무단 전재 및 재배포를 금합니다.</p>
+          </footer>
+          <Share title={a.title} />
+          {others.length > 0 && (
+            <aside className="others" aria-labelledby="others-title">
+              <div className="head"><h2 id="others-title">다른 뉴스</h2><Link href="/section/latest" aria-label="다른 뉴스 모두 보기">모두 보기</Link></div>
+              {others.map((x) => <Row key={x.id} story={x} summary />)}
+            </aside>
+          )}
         </div>
-        {side.length > 0 && (
-          <aside className="side" aria-labelledby="side-title">
-            <h2 id="side-title">최신 뉴스</h2>
-            {side.map((x) => <Row key={x.id} story={x} />)}
-          </aside>
-        )}
       </article>
-      {more.length > 0 && (
-        <aside className="wrap block">
-          <div className="head"><h2>{categoryLabel(a.category)} 최신 뉴스</h2></div>
-          <div className="rail">{more.map((x) => <Card key={x.id} story={x} />)}</div>
-        </aside>
-      )}
     </>
   )
 }

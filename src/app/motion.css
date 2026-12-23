@@ -52,8 +52,8 @@ html[data-intro=play] :is(.stage p, .stage a, .featured, .rings a, .dock, .dock 
   .cursor-glow { display: block; position: fixed; z-index: 80; left: 0; top: 0; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgb(227 27 35 / 0.13), transparent 68%); opacity: 0; transition: opacity 0.35s; pointer-events: none; mix-blend-mode: multiply; }
   .cursor-glow.on { opacity: 1; }
   .over:hover::before { transform: translateX(120%); transition: transform 0.8s var(--ease); }
-  .over, .rail .card, .cards .card, .fresh .row { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.2s; }
-  .over:hover, .rail .card:hover, .cards .card:hover, .fresh .row:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(120 20 26 / 0.16); }
+  .over, .rail .card, .cards .card, .fresh .row, .others .row { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.2s; }
+  .over:hover, .rail .card:hover, .cards .card:hover, .fresh .row:hover, .others .row:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(120 20 26 / 0.16); }
   .logo { transition: transform 0.35s var(--ease); }
   .brand:hover .logo { transform: rotate(-6deg) scale(1.08); }
 }
