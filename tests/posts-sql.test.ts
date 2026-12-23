@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
 import { beforeAll, expect, it } from 'vitest'
+import { parseGrok } from '@/lib/grok'
 
 const [OWNER, EDITOR, STRANGER] = [1, 2, 3].map((n) => `00000000-0000-0000-0000-00000000000${n}`)
 let db: PGlite
@@ -35,4 +36,13 @@ it('lets staff edit posts, but only the owner flip the switch', async () => {
 })
 it('never shows the Instagram key, not even to the owner', async () => {
   await expect(as(OWNER, 'select * from robot_key')).rejects.toThrow('permission denied')
+})
+it('takes the longest poster words the Grok page lets through, from an editor only', async () => {
+  const s = parseGrok(`ГАРЧИГ: t\nАНГИЛАЛ: 연예\nТЕКСТ: b\nHOOK: ${'가'.repeat(60)}\nТОМ ТОО / НЭГЖ: 1234567 / ${'나'.repeat(12)}\nБАРИМТ:\na\nb\nc\nd\nINSTAGRAM ТАЙЛБАР: ${'다'.repeat(1700)}\nХҮН: ${'x'.repeat(80)}`)
+  expect(s.stop).toEqual([])
+  const { hook, big, unit, facts, caption, person, source } = s.story
+  const add = `insert into posts (article_id, hook, big, unit, facts, caption, person, source) values (1002, '${hook}', '${big}', '${unit}', '{${facts}}', '${caption}', '${person}', '${source}') returning id`
+  await as(EDITOR, `insert into articles (title, category, status) values ('t', 'kpop', 'draft') returning id`)
+  await expect(as(STRANGER, add)).rejects.toThrow('row-level security')
+  expect(await as(EDITOR, add)).toHaveLength(1)
 })

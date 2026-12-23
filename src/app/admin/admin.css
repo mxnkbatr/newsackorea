@@ -39,7 +39,8 @@
 .state[data-s=live] { color: #11703a; }
 .state[data-s=scheduled] { color: var(--blue); }
 .state[data-s=draft] { color: var(--soft); }
-.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* Undoes the look of the site header's .tools */
+.admin .tools { display: flex; flex-wrap: wrap; justify-self: start; gap: 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
 .pick { position: relative; overflow: hidden; cursor: pointer; }
 .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .pick:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
@@ -78,3 +79,13 @@
 .post .strip img { flex: none; width: 190px; height: 190px; border: 1px solid var(--line); border-radius: 6px; }
 .post pre { margin: 0.5rem 0; white-space: pre-wrap; font: inherit; }
 .post summary { min-height: 32px; cursor: pointer; font-weight: 600; }
+.warn ul, .robot ul, .grok ul { margin: 0.4rem 0 0; padding-left: 1.2rem; list-style: disc; }
+.grok { display: grid; gap: 0.7rem; padding: 1.1rem 0; }
+.grok h2 { font-size: 1.35rem; }
+.grok a { overflow-wrap: anywhere; text-decoration: underline; }
+.grok pre, .post pre { overflow-wrap: anywhere; white-space: pre-wrap; font: inherit; }
+.grok summary { min-height: 32px; cursor: pointer; font-weight: 600; }
+.grok dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1.2rem; margin: 0; padding: 1rem; border-radius: 8px; background: var(--cool); }
+.grok dt { font-weight: 700; }
+.grok dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .grok dl { grid-template-columns: 1fr; gap: 0.2rem; } .grok dd { margin-bottom: 0.6rem; } }

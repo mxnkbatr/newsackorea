@@ -17,7 +17,7 @@ export default async function Stories({ searchParams }: Props) {
   const rows = await me.store.list({ status, q, limit: 100 })
   return (
     <>
-      <div className="desk-head"><h1>Мэдээ</h1><Link href="/admin/edit/new" className="btn main">Шинэ мэдээ</Link></div>
+      <div className="desk-head"><h1>Мэдээ</h1><div className="tools"><Link href="/admin/grok" className="btn main">Grok-оос оруулах</Link><Link href="/admin/edit/new" className="btn">Шинэ мэдээ</Link></div></div>
       <div className="tabs">
         {([[undefined, 'Бүгд'], ['published', 'Нийтэлсэн'], ['draft', 'Ноорог']] as const).map(([s, label]) => (
           <Link key={label} href={s ? `/admin?status=${s}` : '/admin'} aria-current={status === s ? 'page' : undefined}>{label}</Link>

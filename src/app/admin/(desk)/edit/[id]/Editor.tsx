@@ -22,6 +22,7 @@ export function Editor({ article, canDelete, author }: { article: Article | null
   const saved = article ? pick(article) : blank(author)
   const key = `newsackorea-draft-${article?.id ?? 'new'}`
   const [v, setV] = useState(saved)
+  const [cover, setCover] = useState(saved.cover_url)
   const [ready, setReady] = useState(false)
   const [restored, setRestored] = useState(false)
   const [busy, setBusy] = useState('')
@@ -29,6 +30,11 @@ export function Editor({ article, canDelete, author }: { article: Article | null
   const area = useRef<HTMLTextAreaElement>(null)
   /** A new story that is saved (or a deleted one) must not leave a copy behind while the page changes */
   const leaving = useRef(false)
+  // Drawing the poster can give the story its photo: take it over, or the next save would wipe it
+  if (cover !== saved.cover_url) {
+    setCover(saved.cover_url)
+    if (v.cover_url === cover) setV({ ...v, cover_url: saved.cover_url, cover_caption: saved.cover_caption })
+  }
   const dirty = JSON.stringify(v) !== JSON.stringify(saved)
 
   // Unsaved words are kept on this device: phones often drop the page while the photo picker is open

@@ -9,6 +9,7 @@ export default async function Desk({ children }: { children: React.ReactNode }) 
     <>
       <header className="desk-top">
         <Link href="/admin"><Mark className="mark" />Мэдээ</Link>
+        <Link href="/admin/grok">Grok</Link>
         <Link href="/admin/front">Нүүр хуудас</Link>
         <Link href="/admin/posts">Постер</Link>
         <a href="/" target="_blank">Сайт харах</a>
