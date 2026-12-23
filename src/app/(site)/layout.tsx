@@ -1,0 +1,51 @@
+import Link from 'next/link'
+import { Mark } from '@/components/Mark'
+import { Menu } from '@/components/Menu'
+import { Bar, Dock } from '@/components/SectionNav'
+import { CATEGORIES, SITE } from '@/lib/config'
+
+const SearchIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="6.500" /><path d="m16 16 4.500 4.500" />
+  </svg>
+)
+
+const Brand = () => (
+  <Link href="/" className="brand" aria-label={`${SITE.name} 홈`}>
+    <span className="logo"><Mark className="mark" /></span>
+    <span>{SITE.name}</span>
+  </Link>
+)
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <a className="skip" href="#main">본문으로 건너뛰기</a>
+      <header className="top">
+        <div className="wrap top-in">
+          <Brand />
+          <Bar />
+          <div className="tools">
+            <Link href="/search" className="top-search" aria-label="검색"><SearchIcon /></Link>
+            <Menu />
+          </div>
+        </div>
+      </header>
+      <main id="main">{children}</main>
+      <footer className="foot">
+        <div className="wrap foot-in">
+          <div>
+            <Brand />
+            <p>{SITE.description}</p>
+          </div>
+          <nav aria-label="하단 메뉴">
+            {CATEGORIES.map((c) => <Link key={c.slug} href={`/section/${c.slug}`}>{c.label}</Link>)}
+            <a href="/rss.xml">RSS</a>
+          </nav>
+          <small>© {new Date().getFullYear()} {SITE.name}. 무단 전재 및 재배포를 금합니다.</small>
+        </div>
+      </footer>
+      <Dock />
+    </>
+  )
+}
