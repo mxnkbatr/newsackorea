@@ -37,8 +37,8 @@ export function Menu() {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
         </Link>
         <nav aria-label="전체 메뉴">
-          {[{ slug: 'latest', label: '최신 뉴스' }, ...CATEGORIES].map((c) => (
-            <Link key={c.slug} href={`/section/${c.slug}`} aria-current={path.startsWith(`/section/${c.slug}`) ? 'page' : undefined} onClick={close}>{c.label}</Link>
+          {[{ slug: 'latest', label: '최신 뉴스' }, ...CATEGORIES].map((c, i) => (
+            <Link key={c.slug} href={`/section/${c.slug}`} style={{ '--i': i } as React.CSSProperties} aria-current={path.startsWith(`/section/${c.slug}`) ? 'page' : undefined} onClick={close}>{c.label}</Link>
           ))}
         </nav>
       </dialog>

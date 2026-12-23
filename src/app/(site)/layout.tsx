@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import { Effects } from '@/components/Effects'
 import { Mark } from '@/components/Mark'
 import { Menu } from '@/components/Menu'
 import { Bar, Dock } from '@/components/SectionNav'
+import { Splash } from '@/components/Splash'
 import { CATEGORIES, SITE } from '@/lib/config'
 
 const SearchIcon = () => (
@@ -20,6 +22,7 @@ const Brand = () => (
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <Splash />
       <a className="skip" href="#main">본문으로 건너뛰기</a>
       <header className="top">
         <div className="wrap top-in">
@@ -46,6 +49,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </div>
       </footer>
       <Dock />
+      <Effects />
     </>
   )
 }

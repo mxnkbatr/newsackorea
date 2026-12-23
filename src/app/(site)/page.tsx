@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Featured } from '@/components/Featured'
+import { Motes } from '@/components/Motes'
 import { Card, Over, Photo, Row } from '@/components/Story'
 import { isSafeImage } from '@/lib/body'
 import { CATEGORIES, FRONT_SIZE, SITE, categoryLabel } from '@/lib/config'
@@ -61,6 +62,7 @@ export default async function Home() {
 
       {/* Desktop: the name of the beat in one line, then straight into the news */}
       <section className="wrap hot" aria-label="주요 뉴스">
+        <Motes />
         <div className="masthead">
           <p>연예. K-POP. 힙합.</p>
           <time dateTime={new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(today)}>{DAY.format(today)}</time>

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Unbounded } from 'next/font/google'
+import { SPLASH_SCRIPT } from '@/components/Splash'
 import { SITE } from '@/lib/config'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
+import './motion.css'
 
 /** The newsac.mn wordmark face */
 const brand = Unbounded({ subsets: ['latin'], weight: '800', variable: '--brand' })
@@ -20,8 +22,12 @@ export const viewport: Viewport = { themeColor: '#fff5f6', colorScheme: 'light' 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={brand.variable}>
-      <body>{children}</body>
+    // The intro script below marks <html> before React arrives
+    <html lang="ko" className={brand.variable} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+        {children}
+      </body>
     </html>
   )
 }
