@@ -73,15 +73,23 @@ main { flex: 1 0 auto; }
 .is-plain .photo-none .mark-core { fill: #cf131d; }
 .over .photo-none { width: 22%; height: 34%; margin-top: 7%; }
 
-/* newsac.mn's stage */
-.stage { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; height: clamp(440px, calc(100svh - var(--bar)), 860px); background: #0a0506; color: #fff; }
-.stage img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
-.stage picture::after { content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, rgb(10 5 6 / 0.7), transparent 60%), linear-gradient(0deg, rgb(10 5 6 / 0.6), transparent 50%); }
-.stage .wrap { padding-bottom: 3.9rem; }
-.stage p { font-size: clamp(3rem, 5.4vw, 5rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1.08; }
-.stage a { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 50px; margin-top: 1.6rem; padding: 0 1.7rem; border-radius: 25px; background: #fff; color: var(--ink); font-weight: 750; }
-.stage a::before { content: ""; border-left: 9px solid var(--red); border-block: 5.5px solid transparent; }
-.stage a:hover { background: #ffe9ea; }
+/* newsac.mn's stage, in the white theme: it melts into the page below and the bar above */
+.stage { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; height: calc(100svh - var(--bar)); min-height: 440px; }
+.stage :is(img, canvas) { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 40%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.stage canvas { opacity: 0; transition: opacity 0.5s; }
+.stage canvas[data-on] { opacity: 1; }
+.stage:has(canvas[data-on]) img { opacity: 0; transition: opacity 0.4s 0.4s; }
+.stage .wrap { padding-bottom: clamp(3rem, 8vh, 5.5rem); opacity: calc(1 - var(--push, 0) * 1.7); transform: translateY(calc(var(--push, 0) * -70px)); }
+.stage p { display: flex; column-gap: 0.24em; white-space: nowrap; font-size: clamp(3.4rem, 7.2vw, 8.6rem); font-weight: 900; letter-spacing: -0.06em; line-height: 1.02; }
+/* The bar lies over the picture. Only with scripts, which bring its glass back further down */
+@media (min-width: 761px) {
+  html[data-js] .stage { height: calc(100svh + 1px); margin-top: calc(-1 * var(--bar) - 1px); }
+  .top { transition: background 0.35s, border-color 0.35s; }
+  html[data-js]:not([data-past]) body:has(.stage) .top { border-color: transparent; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.stage a { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 54px; margin-top: 1.6rem; padding: 0 1.9rem; border-radius: 27px; background: var(--red); color: #fff; font-weight: 750; }
+.stage a::before { content: ""; border-left: 9px solid #fff; border-block: 5.5px solid transparent; }
+.stage a:hover { background: #c9141c; }
 
 /* Headline on the photo */
 .over { position: relative; display: flex; align-items: flex-end; overflow: hidden; border-radius: var(--r); color: #fff; isolation: isolate; }

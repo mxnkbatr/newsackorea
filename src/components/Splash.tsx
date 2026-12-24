@@ -25,7 +25,7 @@ export function Splash() {
 }
 
 /** Runs before the first paint, so the page never flashes ahead of the intro */
-export const SPLASH_SCRIPT = `(function(){var d=document.documentElement,k='newsac_intro_seen',t=Date.now();
+export const SPLASH_SCRIPT = `(function(){var d=document.documentElement;d.dataset.js='';var k='newsac_intro_seen',t=Date.now();
 if(/^\\/admin/.test(location.pathname)||/FBAN|FBAV|Instagram|KAKAOTALK|NAVER\\(inapp|Line\\//i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
 function open(){if(d.dataset.intro!=='play')return;d.dataset.intro='open';setTimeout(function(){delete d.dataset.intro},800)}

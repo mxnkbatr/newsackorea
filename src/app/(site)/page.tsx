@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { Featured } from '@/components/Featured'
 import { Mark } from '@/components/Mark'
-import { Motes } from '@/components/Motes'
 import { Pull } from '@/components/Pull'
 import { Rings } from '@/components/Rings'
+import { Stage } from '@/components/Stage'
 import { Card, Over, Row } from '@/components/Story'
 import { isSafeImage } from '@/lib/body'
 import { CATEGORIES, FRONT_SIZE, SITE, categoryLabel } from '@/lib/config'
@@ -71,18 +71,17 @@ export default async function Home() {
       </div>
 
       {/* newsac.mn's stage, desktop only */}
-      <section className="stage" aria-label="Newsac Korea">
+      <Stage>
         <picture>
           <source media="(max-width: 760px)" srcSet={NOTHING} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/stage.webp" alt="" width={1400} height={933} fetchPriority="high" />
+          <img src="/stage-white.webp" alt="" width={1920} height={1080} fetchPriority="high" />
         </picture>
-        <Motes />
         <div className="wrap">
-          <p>연예.<br />K-POP.<br />힙합.</p>
+          <p>{['연예.', 'K-POP.', '힙합.'].map((w) => <span key={w}>{w} </span>)}</p>
           <Link href="/section/latest">뉴스 보기</Link>
         </div>
-      </section>
+      </Stage>
 
       <section className="wrap block hot">
         <Head title="주요 뉴스" href="/section/latest" />

@@ -21,7 +21,7 @@ html[data-intro=open] .splash-stage { opacity: 0; transform: scale(1.08); }
 .splash-mark small { font-size: 0.95rem; font-weight: 650; color: var(--soft); opacity: 0; animation: fade-in 0.5s 1.25s ease-out forwards; }
 
 /* The page holds its own entrance until the curtain moves */
-html[data-intro=play] :is(.stage p, .stage a, .featured, .rings a, .dock, .dock a) { animation-name: none; }
+html[data-intro=play] :is(.stage p span, .stage a, .featured, .rings a, .dock, .dock a) { animation-name: none; }
 
 /* Between pages */
 .page-flash { position: fixed; inset: 0; z-index: 90; pointer-events: none; transform-origin: top; background: linear-gradient(180deg, var(--red), transparent 70%); opacity: 0; }
@@ -40,10 +40,12 @@ html[data-intro=play] :is(.stage p, .stage a, .featured, .rings a, .dock, .dock 
 [data-reveal=in] :is(.rail, .fresh) > :nth-child(n + 5) { transition-delay: 0.32s; }
 
 /* Opening of the home page */
-.stage p, .stage a { animation: rise-from 0.9s var(--ease-out) backwards; }
-.stage a { animation-delay: 0.16s; }
+/* Each word comes into focus as its lamps catch */
+.stage p span { display: inline-block; animation: focus-pull 1.5s 0.35s var(--ease-out) backwards; }
+.stage p span:nth-child(2) { animation-delay: 1s; }
+.stage p span:nth-child(3) { animation-delay: 1.65s; }
+.stage a { animation: rise-from 0.9s 2.5s var(--ease-out) backwards; }
 .stage img { animation: cine-zoom 20s var(--ease) infinite alternate; }
-.motes { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* A light runs over the photo story under the cursor */
 .over::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.2) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
@@ -59,7 +61,6 @@ html[data-intro=play] :is(.stage p, .stage a, .featured, .rings a, .dock, .dock 
 }
 
 @media (max-width: 760px) {
-  .motes { display: none; }
   /* A thin red line under the header instead of the flash */
   .page-flash { inset: var(--bar) 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--red), var(--rose)); }
   .page-flash.run { animation: page-line 0.45s var(--ease); }
@@ -96,10 +97,11 @@ html[data-intro=play] :is(.stage p, .stage a, .featured, .rings a, .dock, .dock 
 @keyframes page-flash { from { opacity: 0.5; transform: none; } to { opacity: 0; transform: scaleY(0.2); } }
 @keyframes page-line { 0% { opacity: 1; transform: scaleX(0); transform-origin: left; } 70% { opacity: 1; transform: none; transform-origin: left; } 100% { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes focus-pull { from { opacity: 0; filter: blur(22px); transform: scale(1.12); } }
 @keyframes cine-zoom { from { transform: scale(1.03); } to { transform: scale(1.12) translate(-1.2%, 0.8%); } }
 @keyframes ring-in { from { opacity: 0; transform: scale(0.8); } }
 @keyframes dock-rise { from { opacity: 0; transform: translateY(120%) scale(0.94); } }
 @keyframes dock-item { from { opacity: 0; transform: translateY(12px) scale(0.9); } }
 @keyframes dock-pop { from { transform: scale(0.86); } 60% { transform: scale(1.1); } }
 @keyframes menu-row { from { opacity: 0; transform: translateY(26px); } }
-@media (prefers-reduced-motion: reduce) { .page-flash, .cursor-glow, .motes { display: none; } }
+@media (prefers-reduced-motion: reduce) { .page-flash, .cursor-glow { display: none; } }
