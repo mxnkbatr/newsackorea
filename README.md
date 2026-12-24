@@ -40,7 +40,7 @@
 
        select cron.schedule('robot', '*/15 * * * *', $$
          select net.http_post(
-           url := 'https://newsackorea.com/api/robot',
+           url := 'https://www.newsackorea.com/api/robot',
            headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret')),
            timeout_milliseconds := 300000)
        $$);

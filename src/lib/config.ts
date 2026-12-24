@@ -1,6 +1,7 @@
 export const SITE = {
   name: 'Newsac Korea',
-  url: 'https://newsackorea.com',
+  // With www: the bare name redirects here, and search engines want the address that answers
+  url: 'https://www.newsackorea.com',
   email: 'info@newsac.mn',
   partners: 'partnership@newsac.mn',
   instagram: 'https://www.instagram.com/newsackorea/',
