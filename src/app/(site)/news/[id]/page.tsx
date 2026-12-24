@@ -59,7 +59,7 @@ export default async function Story({ params }: Props) {
       <Seen id={a.id} title={a.title} label={categoryLabel(a.category)} cover={cover} />
       <article className="story" data-cover={cover ? '' : undefined}>
         <header>
-          {cover && <span className="photo"><Image src={cover} alt={a.cover_caption} fill sizes="(max-width: 760px) 150vw, 100vw" preload /></span>}
+          {cover && <span className="photo"><Image src={cover} alt={a.cover_caption} fill sizes="100vw" preload /></span>}
           <div className="col">
             <p className="kicker"><Link href={`/section/${a.category}`}>{categoryLabel(a.category)}</Link><time dateTime={a.published_at!}>{stamp(a.published_at!)}</time></p>
             <h1>{a.title}</h1>

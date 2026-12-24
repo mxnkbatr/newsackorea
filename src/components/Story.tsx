@@ -44,7 +44,7 @@ export function Over({ story, sizes, summary, as: H = 'h3' }: { story: ArticleCa
 export function Row({ story, summary }: { story: ArticleCard; summary?: boolean }) {
   return (
     <Link href={`/news/${story.id}`} className="row">
-      <Photo story={story} sizes={summary ? '(max-width: 760px) 150px, 216px' : '150px'} />
+      <Photo story={story} sizes={summary ? '(max-width: 760px) 110px, 216px' : '112px'} />
       <span className="row-text">
         <span className="tag">{categoryLabel(story.category)}</span>
         <h3>{story.title}</h3>
@@ -59,7 +59,7 @@ export function Row({ story, summary }: { story: ArticleCard; summary?: boolean 
 export function Card({ story, summary, lead, as: H = 'h3' }: { story: ArticleCard; summary?: boolean; lead?: boolean; as?: Heading }) {
   return (
     <Link href={`/news/${story.id}`} className="card" data-lead={lead || undefined}>
-      <Photo story={story} sizes={lead ? '(max-width: 760px) 150vw, 420px' : summary ? '(max-width: 760px) 112px, 420px' : '(max-width: 760px) 100vw, 310px'} />
+      <Photo story={story} sizes={lead ? '(max-width: 760px) 100vw, 420px' : summary ? '(max-width: 760px) 112px, 420px' : '(max-width: 760px) 60vw, 310px'} />
       <span className="card-text">
         <span className="tag">{categoryLabel(story.category)}</span>
         <H>{story.title}</H>

@@ -9,7 +9,8 @@ const config: NextConfig = {
     localPatterns: [{ pathname: '/local-media/**', search: '' }],
     // Story photos never change under the same address
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    qualities: [75],
+    qualities: [65],
+    formats: ['image/avif', 'image/webp'],
   },
   // Fonts and logo the poster maker reads from disk
   outputFileTracingIncludes: { '/api/robot': ['./assets/**'], '/admin/posts': ['./assets/**'] },

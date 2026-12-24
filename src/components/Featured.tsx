@@ -10,6 +10,8 @@ export function Featured({ slides }: { slides: Slide[] }) {
   const track = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
   const [auto, setAuto] = useState(true)
+  // The other covers wait for the first, which has the line to itself
+  const [rest, setRest] = useState(!slides[0]?.cover)
   const go = (i: number) => {
     const el = track.current
     el?.scrollTo({ left: i * el.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
@@ -25,11 +27,11 @@ export function Featured({ slides }: { slides: Slide[] }) {
   }, [at, auto, slides.length])
 
   return (
-    <section className="featured" aria-label="주요 뉴스" onTouchStart={() => setAuto(false)} onFocus={() => setAuto(false)}>
+    <section className="featured" aria-label="주요 뉴스" onTouchStart={() => { setAuto(false); setRest(true) }} onFocus={() => { setAuto(false); setRest(true) }}>
       <div className="featured-track" ref={track} onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
         {slides.map((s, i) => (
           <Link key={s.id} href={`/news/${s.id}`} aria-hidden={i !== at} tabIndex={i === at ? 0 : -1}>
-            <span className={s.cover ? 'photo' : 'photo is-plain'}>{s.cover && <Image src={s.cover} alt="" fill sizes="150vw" fetchPriority={i === 0 ? 'high' : undefined} />}</span>
+            <span className={s.cover ? 'photo' : 'photo is-plain'}>{s.cover && (i === 0 || rest) && <Image src={s.cover} alt="" fill sizes="100vw" fetchPriority={i === 0 ? 'high' : undefined} onLoad={() => setRest(true)} onError={() => setRest(true)} />}</span>
             <span className="featured-line"><span className="tag">{s.label}</span><time>{s.time}</time></span>
             <h2>{s.title}</h2>
           </Link>
