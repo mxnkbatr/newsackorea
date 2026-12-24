@@ -63,6 +63,19 @@ export function Effects() {
     }
   }, [path])
 
+  // The header is clear while it lies over a cover, glass once the page has moved past it
+  // (on phones already when the photo starts to dissolve, before the headline gets there)
+  useEffect(() => {
+    const root = document.documentElement
+    const over = new Set<Element>()
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) over[e.isIntersecting ? 'add' : 'delete'](e.target)
+      root.toggleAttribute('data-past', !over.size)
+    }, { rootMargin: matchMedia('(max-width: 760px)').matches ? '-42% 0px 0px 0px' : '-80px 0px 0px 0px' })
+    for (const el of document.querySelectorAll('.stage, .featured, .story[data-cover] header')) seen.observe(el)
+    return () => { seen.disconnect(); root.removeAttribute('data-past') }
+  }, [path])
+
   return (
     <>
       <div ref={flash} className="page-flash" aria-hidden="true" />

@@ -61,11 +61,7 @@ export default async function Home() {
       <h1 className="sr">{SITE.name}</h1>
 
       <Pull />
-      <div className="wrap phone-top">
-        <Link href="/search" className="find">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500" /><path d="m16 16 4.500 4.500" /></svg>
-          기사 검색
-        </Link>
+      <div className="phone-top">
         <Featured slides={hot.map((a) => ({ id: a.id, title: a.title, cover: isSafeImage(a.cover_url) ? a.cover_url : '', label: categoryLabel(a.category), time: date(a.published_at!) }))} />
         {rings.length > 0 && <Rings groups={rings} />}
       </div>

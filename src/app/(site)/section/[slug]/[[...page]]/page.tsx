@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Pager } from '@/components/Pager'
+import { Tabs } from '@/components/SectionNav'
 import { Card } from '@/components/Story'
 import { CATEGORIES, PAGE_SIZE, categoryLabel, isCategory } from '@/lib/config'
 import { store } from '@/lib/store'
@@ -36,9 +37,10 @@ export default async function Section({ params }: Props) {
           <p>{slug === 'latest' ? '연예부터 몽골까지, 가장 새로운 소식' : CATEGORIES.find((c) => c.slug === slug)!.about}</p>
         </div>
       </div>
+      <Tabs slug={slug} />
       <div className="wrap list">
         {rows.length ? (
-          <div className="cards">{rows.slice(0, PAGE_SIZE).map((a) => <Card key={a.id} story={a} summary as="h2" />)}</div>
+          <div className="cards">{rows.slice(0, PAGE_SIZE).map((a, i) => <Card key={a.id} story={a} summary lead={i === 0} as="h2" />)}</div>
         ) : (
           <p className="note">아직 등록된 기사가 없습니다.</p>
         )}

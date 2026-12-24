@@ -107,15 +107,6 @@ export function Stage({ children }: { children: React.ReactNode }) {
   const box = useRef<HTMLElement>(null)
   const screen = useRef<HTMLCanvasElement>(null)
 
-  // The bar lies over the picture until the page moves on
-  useEffect(() => {
-    const el = box.current!
-    const root = document.documentElement
-    const seen = new IntersectionObserver(([e]) => { root.toggleAttribute('data-past', !e.isIntersecting) }, { rootMargin: '-80px 0px 0px 0px' })
-    seen.observe(el)
-    return () => { seen.disconnect(); root.removeAttribute('data-past') }
-  }, [])
-
   useEffect(() => {
     const el = box.current!
     const canvas = screen.current!

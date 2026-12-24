@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { haptic } from '@/lib/haptic'
 
-/** newsac.mn's pull to refresh on the phone home page */
+/** Pull to refresh on the phone home page: the cover stretches with the finger */
 export function Pull() {
   const router = useRouter()
   const [px, setPx] = useState(0)
@@ -46,5 +46,12 @@ export function Pull() {
     }
   }, [router])
 
-  return <div className="pull" data-held={px > 0} style={{ height: px || (busy ? 48 : 0) }} role="status">{busy ? '새로고침 중' : px >= 64 ? '놓으면 새로고침' : px > 0 ? '당겨서 새로고침' : ''}</div>
+  useEffect(() => {
+    const root = document.documentElement
+    root.style.setProperty('--pull', `${px}px`)
+    root.toggleAttribute('data-held', px > 0)
+    return () => { root.style.removeProperty('--pull'); root.removeAttribute('data-held') }
+  }, [px])
+
+  return <div className="pull" data-on={px > 12 || busy} role="status">{busy ? '새로고침 중' : px >= 64 ? '놓으면 새로고침' : px > 0 ? '당겨서 새로고침' : ''}</div>
 }

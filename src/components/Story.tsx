@@ -8,9 +8,12 @@ import { Mark } from './Mark'
 
 type Heading = 'h2' | 'h3'
 
+/** Every story without a photo shows its own part of the red smoke */
+const smoke = (id: number) => ({ backgroundPosition: `${(id * 37) % 100}% ${(id * 61) % 100}%` })
+
 export function Photo({ story, sizes, eager }: { story: ArticleCard; sizes: string; eager?: boolean }) {
   return (
-    <span className={isSafeImage(story.cover_url) ? 'photo' : 'photo is-plain'}>
+    <span className={isSafeImage(story.cover_url) ? 'photo' : 'photo is-plain'} style={isSafeImage(story.cover_url) ? undefined : smoke(story.id)}>
       {isSafeImage(story.cover_url) ? (
         <Image src={story.cover_url} alt="" fill sizes={sizes} fetchPriority={eager ? 'high' : undefined} />
       ) : (
@@ -41,7 +44,7 @@ export function Over({ story, sizes, summary, as: H = 'h3' }: { story: ArticleCa
 export function Row({ story, summary }: { story: ArticleCard; summary?: boolean }) {
   return (
     <Link href={`/news/${story.id}`} className="row">
-      <Photo story={story} sizes={summary ? '(max-width: 760px) 76px, 216px' : '112px'} />
+      <Photo story={story} sizes={summary ? '(max-width: 760px) 150px, 216px' : '150px'} />
       <span className="row-text">
         <span className="tag">{categoryLabel(story.category)}</span>
         <h3>{story.title}</h3>
@@ -53,10 +56,10 @@ export function Row({ story, summary }: { story: ArticleCard; summary?: boolean 
 }
 
 /** Photo on top, words under it */
-export function Card({ story, summary, as: H = 'h3' }: { story: ArticleCard; summary?: boolean; as?: Heading }) {
+export function Card({ story, summary, lead, as: H = 'h3' }: { story: ArticleCard; summary?: boolean; lead?: boolean; as?: Heading }) {
   return (
-    <Link href={`/news/${story.id}`} className="card">
-      <Photo story={story} sizes={summary ? '(max-width: 760px) 50vw, 420px' : '(max-width: 760px) 66vw, 310px'} />
+    <Link href={`/news/${story.id}`} className="card" data-lead={lead || undefined}>
+      <Photo story={story} sizes={lead ? '(max-width: 760px) 150vw, 420px' : summary ? '(max-width: 760px) 112px, 420px' : '(max-width: 760px) 100vw, 310px'} />
       <span className="card-text">
         <span className="tag">{categoryLabel(story.category)}</span>
         <H>{story.title}</H>

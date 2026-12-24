@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useRef } from 'react'
 import { CATEGORIES, DOCK, categoryLabel } from '@/lib/config'
 import { haptic } from '@/lib/haptic'
 import { Mark } from './Mark'
@@ -31,18 +32,35 @@ export function Bar() {
   )
 }
 
-/** newsac.mn's floating menu at the bottom of a phone: five places, the rest is in the menu */
+/** Phone section pages: all sections in one strip that stays under the header */
+export function Tabs({ slug }: { slug: string }) {
+  const strip = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = strip.current!
+    const on = el.querySelector<HTMLElement>('[aria-current]')
+    if (on) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2
+  }, [slug])
+  return (
+    <nav className="tabs" ref={strip} aria-label="섹션 이동" onClick={() => haptic()}>
+      {[{ slug: 'latest', label: '최신' }, ...CATEGORIES].map((c) => <Link key={c.slug} href={`/section/${c.slug}`} aria-current={c.slug === slug ? 'page' : undefined}>{c.label}</Link>)}
+    </nav>
+  )
+}
+
+/** The phone's floating menu: home and four sections, the rest is in the menu. A soft pill slides to the open one. */
 export function Dock() {
   const here = useHere()
+  const home = usePathname() === '/'
+  const at = home ? 0 : DOCK.findIndex((slug) => here(slug)) + 1
   return (
-    <nav className="dock" aria-label="섹션 바로가기" onClick={() => haptic()}>
-      <Link href="/section/latest" aria-current={here('latest')}>
-        <span className="dock-icon is-logo"><Mark className="mark" /></span>뉴스
+    <nav className="dock" aria-label="섹션 바로가기" data-off={!home && !at} style={{ '--at': at } as React.CSSProperties} onClick={() => haptic()}>
+      <Link href="/" aria-current={home ? 'page' : undefined}>
+        <span className="dock-icon"><Mark className="mark" /></span>홈
       </Link>
       {DOCK.map((slug) => (
         <Link key={slug} href={`/section/${slug}`} aria-current={here(slug)}>
           <span className="dock-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[slug]}</svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[slug]}</svg>
           </span>
           {categoryLabel(slug)}
         </Link>

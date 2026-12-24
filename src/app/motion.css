@@ -65,7 +65,8 @@ html[data-intro=play] :is(.stage p span, .stage a, .featured, .rings a, .dock, .
   .page-flash { inset: var(--bar) 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--red), var(--rose)); }
   .page-flash.run { animation: page-line 0.45s var(--ease); }
 
-  .featured { animation: rise-from 0.7s 0.05s var(--ease-out) backwards; }
+  .featured { animation: fade-from 0.6s ease-out backwards; }
+  .featured-line, .featured h2 { animation: rise-from 0.8s 0.12s var(--ease-out) backwards; }
   .featured a:not([aria-hidden=true]) img { animation: cine-zoom 7s var(--ease) both; }
   .rings a { animation: ring-in 0.5s 0.15s var(--ease) backwards; }
   .rings a:nth-child(2) { animation-delay: 0.21s; }
@@ -80,15 +81,15 @@ html[data-intro=play] :is(.stage p span, .stage a, .featured, .rings a, .dock, .
   .dock a:nth-child(5) { animation-delay: 0.32s; }
   .dock a[aria-current] .dock-icon { animation: dock-pop 0.45s var(--ease); }
   .dock a:active, .rings a:active { transform: scale(0.9); }
-  .card, .find, .featured { transition: transform 0.16s var(--ease); }
-  .card:active, .find:active { transform: scale(0.98); }
-  .row:active { background: #fff0f1; }
+  .card, .row { transition: transform 0.16s var(--ease); }
+  .card:active, .row:active { transform: scale(0.98); }
 
   .menu-close span { animation: menu-cross 0.4s var(--ease-out) backwards; }
   .menu-search { animation: menu-row 0.45s 0.22s var(--ease) backwards; }
   .menu nav a { animation: menu-row 0.45s calc(0.24s + var(--i, 0) * 0.04s) var(--ease-out) backwards; }
 }
 
+@keyframes fade-from { from { opacity: 0; } }
 @keyframes fade-in { to { opacity: 1; } }
 @keyframes rise-to { to { opacity: 1; transform: none; } }
 @keyframes rise-from { from { opacity: 0; transform: translateY(26px); } }

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 type Slide = { id: number; title: string; cover: string; label: string; time: string }
 
-/** Phone home: the hot stories as one swipeable card that moves on by itself until touched. */
+/** Phone home: the hot stories as one full-width cover that moves on by itself until touched. */
 export function Featured({ slides }: { slides: Slide[] }) {
   const track = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
@@ -29,12 +29,8 @@ export function Featured({ slides }: { slides: Slide[] }) {
       <div className="featured-track" ref={track} onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
         {slides.map((s, i) => (
           <Link key={s.id} href={`/news/${s.id}`} aria-hidden={i !== at} tabIndex={i === at ? 0 : -1}>
-            <span className="photo">
-              {s.cover && <Image src={s.cover} alt="" fill sizes="100vw" fetchPriority={i === 0 ? 'high' : undefined} />}
-              <span className="chip">{s.label}</span>
-              <time>{s.time}</time>
-            </span>
-            <span className="tag">주요 뉴스</span>
+            <span className={s.cover ? 'photo' : 'photo is-plain'}>{s.cover && <Image src={s.cover} alt="" fill sizes="150vw" fetchPriority={i === 0 ? 'high' : undefined} />}</span>
+            <span className="featured-line"><span className="tag">{s.label}</span><time>{s.time}</time></span>
             <h2>{s.title}</h2>
           </Link>
         ))}

@@ -17,7 +17,7 @@ export const CATEGORIES = [
   { slug: 'mongolia', label: '몽골', about: '몽골 현지에서 전하는 문화와 연예 소식' },
 ] as const
 
-/** Sections in the bottom menu on phones, after 뉴스. The others are in the full menu. */
+/** Sections in the bottom menu on phones, after 홈. The others are in the full menu. */
 export const DOCK = ['entertainment', 'kpop', 'hiphop', 'mongolia']
 
 export const categoryLabel = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.label ?? ''
