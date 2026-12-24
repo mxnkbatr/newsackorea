@@ -2,9 +2,9 @@
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES } from '@/lib/config'
-import { shrink } from '@/lib/shrink'
 import type { Article, ArticleInput, Status } from '@/lib/types'
-import { removeArticle, saveArticle, uploadPhoto } from '../../../actions'
+import { removeArticle, saveArticle } from '../../../actions'
+import { ACCEPT, PhotoField, sendPhoto } from '../../../PhotoField'
 
 const blank = (author: string): ArticleInput => ({
   title: '', summary: '', body: '', category: CATEGORIES[0].slug, cover_url: '', cover_caption: '', author, status: 'draft', published_at: null,
@@ -78,19 +78,14 @@ export function Editor({ article, canDelete, author }: { article: Article | null
     else router.replace(`/admin/edit/${r.id}`)
   }
 
-  async function photo(file: File | undefined, use: (url: string) => void) {
+  /** A photo inside the text */
+  async function photo(file: File | undefined) {
     if (!file) return
     setBusy('photo')
     setMsg(null)
-    try {
-      const form = new FormData()
-      form.set('photo', await shrink(file))
-      const r = await uploadPhoto(form)
-      if (r.ok) use(r.url)
-      else setMsg({ ok: false, text: r.error })
-    } catch {
-      setMsg({ ok: false, text: 'Энэ зургийг уншиж чадсангүй. JPG эсвэл PNG зураг сонгоно уу.' })
-    }
+    const r = await sendPhoto(file)
+    if (r.ok) insert(`![](${r.url})`)
+    else setMsg({ ok: false, text: r.error })
     setBusy('')
   }
 
@@ -120,7 +115,6 @@ export function Editor({ article, canDelete, author }: { article: Article | null
   }
 
   const live = article?.status === 'published'
-  const accept = 'image/jpeg,image/png,image/webp'
   return (
     <form onSubmit={(e) => { e.preventDefault(); void save(live ? 'published' : 'draft') }}>
       <div className="desk-head">
@@ -133,6 +127,8 @@ export function Editor({ article, canDelete, author }: { article: Article | null
           <button type="button" onClick={() => { setV(saved); setRestored(false) }}>Хаяад хадгалсан хувилбар руу буцах</button>
         </p>
       )}
+      <div className="compose">
+      <section className="panel">
       <div className="field">
         <label htmlFor="title">Гарчиг</label>
         <input id="title" className="title-in" lang="ko" value={v.title} maxLength={200} onChange={(e) => set({ title: e.target.value })} />
@@ -143,39 +139,31 @@ export function Editor({ article, canDelete, author }: { article: Article | null
         <small>Нүүр хуудас, хайлт болон хуваалцахад гарчгийн доор харагдана.</small>
       </div>
       <div className="field">
-        <span>Нүүр зураг</span>
-        <div className="cover-in">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {v.cover_url && <img src={v.cover_url} alt="" />}
-          <div className="tools">
-            <label className="btn pick">
-              {busy === 'photo' ? 'Илгээж байна…' : v.cover_url ? 'Зураг солих' : 'Зураг сонгох'}
-              <input type="file" accept={accept} aria-label="Нүүр зураг сонгох" disabled={!!busy} onChange={(e) => { void photo(e.target.files?.[0], (cover_url) => set({ cover_url })); e.target.value = '' }} />
-            </label>
-            {v.cover_url && <button type="button" className="btn danger" onClick={() => set({ cover_url: '' })}>Зургийг авах</button>}
-          </div>
-        </div>
-      </div>
-      {v.cover_url && (
-        <div className="field">
-          <label htmlFor="caption">Зургийн тайлбар, эх сурвалж</label>
-          <input id="caption" lang="ko" value={v.cover_caption} maxLength={300} onChange={(e) => set({ cover_caption: e.target.value })} />
-        </div>
-      )}
-      <div className="field">
         <label htmlFor="body">Текст</label>
         <div className="tools">
           <button type="button" className="btn" onClick={() => insert('## 소제목')}>Дэд гарчиг</button>
           <button type="button" className="btn" onClick={() => insert('> 인용문')}>Ишлэл</button>
           <label className="btn pick">
             {busy === 'photo' ? 'Илгээж байна…' : 'Зураг нэмэх'}
-            <input type="file" accept={accept} aria-label="Текст дотор зураг нэмэх" disabled={!!busy} onChange={(e) => { void photo(e.target.files?.[0], (url) => insert(`![](${url})`)); e.target.value = '' }} />
+            <input type="file" accept={ACCEPT} aria-label="Текст дотор зураг нэмэх" disabled={!!busy} onChange={(e) => { void photo(e.target.files?.[0]); e.target.value = '' }} />
           </label>
         </div>
-        <textarea id="body" ref={area} lang="ko" rows={18} value={v.body} onChange={(e) => set({ body: e.target.value })} />
+        <textarea id="body" ref={area} lang="ko" rows={18} value={v.body} onChange={(e) => set({ body: e.target.value })}
+          onPaste={(e) => { const f = [...e.clipboardData.files].find((x) => x.type.startsWith('image/')); if (f && !busy) { e.preventDefault(); void photo(f) } }} />
         <small>Хоосон мөр шинэ догол мөр эхлүүлнэ. Зургийн тайлбарыг [ ] дотор бичнэ. YouTube холбоосыг тусдаа мөрөнд тавихад бичлэг болж гарна.</small>
       </div>
-      <div className="two">
+      </section>
+      <aside className="panel">
+        <div className="field">
+          <span>Нүүр зураг</span>
+          <PhotoField url={v.cover_url} disabled={!!busy} onBusy={(on) => setBusy(on ? 'photo' : '')} onChange={(cover_url) => set({ cover_url })} />
+        </div>
+        {v.cover_url && (
+          <div className="field">
+            <label htmlFor="caption">Зургийн тайлбар, эх сурвалж</label>
+            <input id="caption" lang="ko" value={v.cover_caption} maxLength={300} placeholder="사진: " onChange={(e) => set({ cover_caption: e.target.value })} />
+          </div>
+        )}
         <div className="field">
           <label htmlFor="category">Ангилал</label>
           <select id="category" value={v.category} onChange={(e) => set({ category: e.target.value })}>
@@ -191,6 +179,7 @@ export function Editor({ article, canDelete, author }: { article: Article | null
           <input id="when" type="datetime-local" value={toSeoul(v.published_at)} onChange={(e) => set({ published_at: fromSeoul(e.target.value) })} />
           <small>Хоосон бол нийтэлсэн мөчийг авна. Ирээдүйн цаг тавьбал тэр үед өөрөө гарна.</small>
         </div>
+      </aside>
       </div>
       <div className="savebar">
         <button type="button" className="btn main" disabled={!!busy} onClick={() => void save('published')}>{live ? 'Өөрчлөлтийг нийтлэх' : 'Нийтлэх'}</button>

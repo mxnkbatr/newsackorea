@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { Body } from '@/components/Body'
+import { Seen } from '@/components/Seen'
 import { Share } from '@/components/Share'
 import { Row } from '@/components/Story'
 import { SITE, categoryLabel } from '@/lib/config'
@@ -55,6 +56,7 @@ export default async function Story({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
+      <Seen id={a.id} title={a.title} label={categoryLabel(a.category)} cover={cover} />
       <article className="story" data-cover={cover ? '' : undefined}>
         <header>
           {cover && <span className="photo"><Image src={cover} alt={a.cover_caption} fill sizes="(max-width: 760px) 150vw, 100vw" preload /></span>}

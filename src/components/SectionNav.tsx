@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { CATEGORIES, DOCK, categoryLabel } from '@/lib/config'
+import { haptic } from '@/lib/haptic'
 import { Mark } from './Mark'
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -34,7 +35,7 @@ export function Bar() {
 export function Dock() {
   const here = useHere()
   return (
-    <nav className="dock" aria-label="섹션 바로가기">
+    <nav className="dock" aria-label="섹션 바로가기" onClick={() => haptic()}>
       <Link href="/section/latest" aria-current={here('latest')}>
         <span className="dock-icon is-logo"><Mark className="mark" /></span>뉴스
       </Link>

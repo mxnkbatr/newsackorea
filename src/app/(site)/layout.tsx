@@ -3,7 +3,9 @@ import { Effects } from '@/components/Effects'
 import { Mark } from '@/components/Mark'
 import { Menu } from '@/components/Menu'
 import { Bar, Dock } from '@/components/SectionNav'
+import { SearchBox } from '@/components/SearchBox'
 import { Splash } from '@/components/Splash'
+import { StoryOpen } from '@/components/StoryOpen'
 import { CATEGORIES, SITE } from '@/lib/config'
 
 const SearchIcon = () => (
@@ -41,20 +43,31 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <Brand />
             <p>{SITE.description}</p>
           </div>
-          <nav aria-label="하단 메뉴">
+          <nav aria-label="뉴스">
             <b>뉴스</b>
             {CATEGORIES.map((c) => <Link key={c.slug} href={`/section/${c.slug}`}>{c.label}</Link>)}
           </nav>
-          <nav aria-label="소셜">
-            <b>소셜</b>
-            <a href="https://www.instagram.com/newsackorea/" target="_blank" rel="noreferrer">Instagram @newsackorea</a>
+          <nav aria-label="회사">
+            <b>회사</b>
+            <Link href="/about">회사 소개</Link>
+            <Link href="/contact">문의와 제휴</Link>
+          </nav>
+          <nav aria-label="연락처">
+            <b>연락처</b>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <a href={SITE.instagram} target="_blank" rel="noreferrer">Instagram</a>
             <a href="/rss.xml">RSS</a>
           </nav>
-          <small>© {new Date().getFullYear()} {SITE.name}. 무단 전재 및 재배포를 금합니다.</small>
+          <div className="foot-end">
+            <small>© {new Date().getFullYear()} {SITE.name}. 무단 전재 및 재배포를 금합니다.</small>
+            <nav aria-label="약관"><Link href="/privacy">개인정보 처리방침</Link><Link href="/terms">이용약관</Link></nav>
+          </div>
         </div>
       </footer>
       <Dock />
+      <SearchBox />
       <Effects />
+      <StoryOpen />
     </>
   )
 }

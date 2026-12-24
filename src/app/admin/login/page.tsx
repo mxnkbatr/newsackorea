@@ -7,8 +7,8 @@ export default async function Login() {
   if (await getStaff()) redirect('/admin')
   return (
     <main className="login">
-      <Mark className="mark" />
-      <h1>Newsac Korea Admin</h1>
+      <span className="logo"><Mark className="mark" /></span>
+      <h1>Newsac Korea</h1>
       <LoginForm />
     </main>
   )

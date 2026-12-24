@@ -20,8 +20,9 @@ export function FrontOrder({ stories, start }: { stories: { id: number; title: s
 
   return (
     <>
-      <h1>Нүүр хуудасны гол мэдээ</h1>
-      <p className="note">Эхнийх нь том зурагтай гарна. Хоосон байрыг хамгийн сүүлийн мэдээ өөрөө дүүргэнэ.</p>
+      <div className="desk-head"><h1>Нүүр хуудас</h1></div>
+      <div className="panel">
+      <p className="hint">Эхнийх нь том зурагтай гарна. Хоосон байрыг хамгийн сүүлийн мэдээ өөрөө дүүргэнэ.</p>
       <ol className="order">
         {ids.map((id, i) => (
           <li key={id}>
@@ -42,6 +43,7 @@ export function FrontOrder({ stories, start }: { stories: { id: number; title: s
           </select>
         </div>
       )}
+      </div>
       <div className="savebar">
         <button type="button" className="btn main" disabled={busy} onClick={() => void save()}>Нүүр хуудсыг хадгалах</button>
         <span role={msg && !msg.ok ? 'alert' : 'status'} className={msg && !msg.ok ? 'bad' : undefined}>{msg?.text}</span>

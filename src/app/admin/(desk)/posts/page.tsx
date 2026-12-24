@@ -20,7 +20,7 @@ export default async function Posts() {
   return (
     <>
       <div className="desk-head"><h1>Постер</h1></div>
-      <section className="robot">
+      <section className="robot panel">
         <p><b>Instagram автомат: {on ? 'асаалттай' : 'унтраалттай'}</b><br />{on ? `Өдөрт хамгийн ихдээ ${robot.data.per_day} пост, 2 цаг тутам нэг.` : 'Постер зурна, гэхдээ өөрөө илгээхгүй.'} {robot.data.last_run ? `Сүүлд ажилласан: ${stamp(robot.data.last_run)} (Сөүл)` : 'Автомат цаг хараахан ажиллаагүй.'}</p>
         {role === 'owner' && <Act run={switchInstagram.bind(null, !on)} label={on ? 'Зогсоох' : 'Асаах'} busy="Түр хүлээнэ үү" main={!on} ask={on ? undefined : 'Асаавал бэлэн постерууд @newsackorea дээр асуулгүй гарна. Асаах уу?'} />}
       </section>

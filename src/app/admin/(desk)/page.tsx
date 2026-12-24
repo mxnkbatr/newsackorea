@@ -1,8 +1,11 @@
 import Link from 'next/link'
+import { Photo } from '@/components/Story'
 import { categoryLabel } from '@/lib/config'
 import { requireStaff } from '@/lib/staff'
 import { stamp } from '@/lib/time'
 import type { ArticleCard } from '@/lib/types'
+import { publishDraft } from '../actions'
+import { Act } from './posts/Act'
 
 type Props = { searchParams: Promise<{ status?: string; q?: string | string[] }> }
 
@@ -17,7 +20,7 @@ export default async function Stories({ searchParams }: Props) {
   const rows = await me.store.list({ status, q, limit: 100 })
   return (
     <>
-      <div className="desk-head"><h1>Мэдээ</h1><div className="tools"><Link href="/admin/grok" className="btn main">Grok-оос оруулах</Link><Link href="/admin/edit/new" className="btn">Шинэ мэдээ</Link></div></div>
+      <div className="desk-head"><h1>Мэдээ</h1><div className="tools"><Link href="/admin/grok" className="btn main">Хариу буулгах</Link><Link href="/admin/edit/new" className="btn">Шинэ мэдээ</Link></div></div>
       <div className="tabs">
         {([[undefined, 'Бүгд'], ['published', 'Нийтэлсэн'], ['draft', 'Ноорог']] as const).map(([s, label]) => (
           <Link key={label} href={s ? `/admin?status=${s}` : '/admin'} aria-current={status === s ? 'page' : undefined}>{label}</Link>
@@ -28,21 +31,22 @@ export default async function Stories({ searchParams }: Props) {
         </form>
       </div>
       {rows.length ? (
-        <table>
-          <thead><tr><th>Гарчиг</th><th>Ангилал</th><th>Төлөв</th><th>Огноо (Сөүл)</th></tr></thead>
-          <tbody>
-            {rows.map((a) => (
-              <tr key={a.id}>
-                <td lang="ko"><Link href={`/admin/edit/${a.id}`}>{a.title}</Link></td>
-                <td lang="ko" className="nowrap">{categoryLabel(a.category)}</td>
-                <td className="nowrap"><span className="state" data-s={state(a)}>{STATE[state(a)]}</span></td>
-                <td className="nowrap">{stamp(a.published_at ?? a.created_at)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="stories-list">
+          {rows.map((a) => (
+            <li key={a.id}>
+              <Link href={`/admin/edit/${a.id}`}>
+                <Photo story={a} sizes="112px" />
+                <span className="story-text">
+                  <b lang="ko">{a.title}</b>
+                  <span className="meta"><span className="state" data-s={state(a)}>{STATE[state(a)]}</span><span lang="ko">{categoryLabel(a.category)}</span><time>{stamp(a.published_at ?? a.created_at)}</time>{!a.cover_url && <span className="miss">Зураггүй</span>}</span>
+                </span>
+              </Link>
+              {a.status === 'draft' && <span className="quick"><Act run={publishDraft.bind(null, a.id)} label="Нийтлэх" busy="Түр хүлээнэ үү" main ask={`«${a.title}» мэдээг нийтлэх үү?`} /></span>}
+            </li>
+          ))}
+        </ul>
       ) : (
-        <p className="note">{q ? 'Ийм гарчигтай мэдээ олдсонгүй.' : 'Мэдээ алга. «Шинэ мэдээ» товчоор эхлээрэй.'}</p>
+        <p className="note">{q ? 'Ийм гарчигтай мэдээ олдсонгүй.' : 'Мэдээ алга. «Хариу буулгах» товчоор эхлээрэй.'}</p>
       )}
       {rows.length === 100 && <p className="note">Сүүлийн 100 мэдээ. Хуучныг гарчгаар хайна уу.</p>}
     </>

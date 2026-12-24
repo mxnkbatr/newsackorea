@@ -3,16 +3,16 @@ import { CATEGORIES } from './config'
 /** A story in the form the Grok bots are asked to answer in (see grok-prompt.ts), read into the desk's own fields. */
 export type GrokStory = {
   title: string; category: string; summary: string; body: string
-  hook: string; big: string; unit: string; facts: string[]; caption: string; person: string; source: string
+  hook: string; big: string; unit: string; facts: string[]; caption: string; person: string; source: string; photo: string; photoBy: string
   links: string[]
 }
-type Field = 'title' | 'category' | 'summary' | 'body' | 'hook' | 'big' | 'unit' | 'facts' | 'person' | 'caption' | 'links'
+type Field = 'title' | 'category' | 'summary' | 'body' | 'hook' | 'big' | 'unit' | 'facts' | 'person' | 'caption' | 'photo' | 'links'
 
 // Longer names first: "ТОМ ТОО / НЭГЖ" before "ТОМ ТОО"
 const LABELS: [string, Field][] = [
   ['ГАРЧИГ', 'title'], ['제목', 'title'], ['АНГИЛАЛ', 'category'], ['카테고리', 'category'], ['ТОВЧ АГУУЛГА', 'summary'], ['ТОВЧ', 'summary'], ['요약', 'summary'],
   ['ТЕКСТ', 'body'], ['본문', 'body'], ['ПОСТЕРЫН HOOK', 'hook'], ['HOOK', 'hook'], ['ТОМ ТОО / НЭГЖ', 'big'], ['ТОМ ТОО/НЭГЖ', 'big'], ['ТОМ ТОО', 'big'], ['НЭГЖ', 'unit'],
-  ['БАРИМТ', 'facts'], ['ХҮН', 'person'], ['INSTAGRAM ТАЙЛБАР', 'caption'], ['ЭХ СУРВАЛЖИЙН ХОЛБООС', 'links'], ['ЭХ СУРВАЛЖ', 'links'],
+  ['БАРИМТ', 'facts'], ['ХҮН', 'person'], ['INSTAGRAM ТАЙЛБАР', 'caption'], ['ЗУРАГ', 'photo'], ['ЭХ СУРВАЛЖИЙН ХОЛБООС', 'links'], ['ЭХ СУРВАЛЖ', 'links'],
 ]
 
 /** "**1. ГАРЧИГ (40 хүртэл):** 제목" → the field and what follows it. A label needs a colon or a line of its own. */
@@ -55,10 +55,12 @@ export function parseGrok(text: string): { story: GrokStory; stop: string[]; loo
   const hook = rows(of('hook')).flatMap((l) => l.split(/\s+\/\s+/)).join('\n')
   let [big, unit] = one('big').split(/\s*\/\s*/)
   if (unit === undefined) [, big, unit] = /^([\d.,]*)\s*(.*)$/.exec(big)!
+  const photo = /https:\/\/[^\s)\]>"'，]+/.exec(of('photo'))?.[0] ?? ''
   const story: GrokStory = {
     title: one('title'), category: at[0]?.slug ?? '', summary: one('summary'), body, hook,
     big: none(big), unit: none(one('unit') || unit), facts: rows(of('facts')).filter((f) => none(f)), caption: plain(of('caption')), person: one('person'),
     source: /^\s*출처\s*[:：]\s*(.+)$/m.exec(body)?.[1].trim() ?? '',
+    photo, photoBy: photo ? plain(of('photo').replace(/\[([^\]]*)\]\([^)]*\)/g, '').replace(photo, '')).replace(/^[\s/|,()-]+|[\s/|,()-]+$/g, '').replace(/\s+/g, ' ').slice(0, 200) : '',
     links: [...new Set(of('links').match(/https?:\/\/[^\s)\]>"'，]+/g) ?? [])].slice(0, 12),
   }
 

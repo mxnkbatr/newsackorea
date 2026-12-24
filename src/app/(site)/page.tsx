@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { Featured } from '@/components/Featured'
+import { Mark } from '@/components/Mark'
 import { Motes } from '@/components/Motes'
-import { Card, Over, Photo, Row } from '@/components/Story'
+import { Pull } from '@/components/Pull'
+import { Rings } from '@/components/Rings'
+import { Card, Over, Row } from '@/components/Story'
 import { isSafeImage } from '@/lib/body'
 import { CATEGORIES, FRONT_SIZE, SITE, categoryLabel } from '@/lib/config'
 import { store } from '@/lib/store'
@@ -50,23 +53,21 @@ export default async function Home() {
   const sections = CATEGORIES.map((c, i) => ({ ...c, stories: bySection[i].filter((a) => !used.has(a.id)).length >= ROW ? unused(bySection[i], ROW) : [] })).filter((s) => s.stories.length)
   const left = latest.filter((a) => !used.has(a.id))
   const more = left.slice(0, Math.min(2 * ROW, left.length - (left.length % ROW)))
-  const rings = CATEGORIES.flatMap((c, i) => (bySection[i].length ? [{ ...c, story: bySection[i].find(pictured) ?? bySection[i][0] }] : []))
+  // Stories are full-screen photos, so only sections that have one get a ring
+  const rings = CATEGORIES.map((c, i) => ({ slug: c.slug, label: c.label, slides: bySection[i].filter(pictured).slice(0, 5).map((a) => ({ id: a.id, title: a.title, cover: a.cover_url })) })).filter((g) => g.slides.length)
 
   return (
     <>
       <h1 className="sr">{SITE.name}</h1>
 
+      <Pull />
       <div className="wrap phone-top">
         <Link href="/search" className="find">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500" /><path d="m16 16 4.500 4.500" /></svg>
           기사 검색
         </Link>
         <Featured slides={hot.map((a) => ({ id: a.id, title: a.title, cover: isSafeImage(a.cover_url) ? a.cover_url : '', label: categoryLabel(a.category), time: date(a.published_at!) }))} />
-        <nav className="rings" aria-label="섹션별 최신">
-          {rings.map((s) => (
-            <Link key={s.slug} href={`/section/${s.slug}`}><span className="ring"><Photo story={s.story} sizes="72px" /></span>{s.label}</Link>
-          ))}
-        </nav>
+        {rings.length > 0 && <Rings groups={rings} />}
       </div>
 
       {/* newsac.mn's stage, desktop only */}
@@ -113,6 +114,14 @@ export default async function Home() {
           <div className="rail">{more.map((a) => <Card key={a.id} story={a} />)}</div>
         </section>
       )}
+
+      <section className="wrap block">
+        <Link href="/contact" className="partner">
+          <span className="logo"><Mark className="mark" /></span>
+          <span><b>함께 만들어요</b><small>행사, 콘텐츠, 브랜드 협업을 제안해 주세요.</small></span>
+          <em>문의하기</em>
+        </Link>
+      </section>
     </>
   )
 }

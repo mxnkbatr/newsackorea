@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: SITE.url },
     ...CATEGORIES.map((c) => ({ url: `${SITE.url}/section/${c.slug}` })),
+    ...['about', 'contact', 'privacy', 'terms'].map((p) => ({ url: `${SITE.url}/${p}` })),
     ...stories.map((a) => ({ url: `${SITE.url}/news/${a.id}`, lastModified: a.updated_at })),
   ]
 }

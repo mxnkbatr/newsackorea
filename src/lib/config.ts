@@ -1,6 +1,9 @@
 export const SITE = {
   name: 'Newsac Korea',
   url: 'https://newsackorea.com',
+  email: 'info@newsac.mn',
+  partners: 'partnership@newsac.mn',
+  instagram: 'https://www.instagram.com/newsackorea/',
   description: '연예, K-POP, 힙합, 스타일, 스포츠와 몽골 소식을 전하는 Newsac Korea',
 }
 

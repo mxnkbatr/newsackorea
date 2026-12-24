@@ -5,6 +5,7 @@ import { FRONT_SIZE } from '@/lib/config'
 import { requireStaff, sessionClient } from '@/lib/staff'
 import { checkArticle } from '@/lib/validate'
 import { sniffImage } from '@/lib/image'
+import { photoLink, readPhoto } from '@/lib/image-url'
 
 export type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string }
 
@@ -51,6 +52,22 @@ export async function saveArticle(raw: unknown, id?: number): Promise<Result<{ i
   }
 }
 
+/** A draft goes live from the story list, without opening it */
+export async function publishDraft(id: number): Promise<Result> {
+  const me = await requireStaff()
+  try {
+    const a = Number.isSafeInteger(id) ? await me.store.get(id) : null
+    if (!a) return { ok: false, error: 'Мэдээ олдсонгүй.' }
+    const checked = checkArticle({ ...a, status: 'published' })
+    if (!checked.ok) return checked
+    await me.store.save(checked.value, id)
+    refresh()
+    return { ok: true }
+  } catch (e) {
+    return fail(e, 'Нийтэлж чадсангүй. Дахин оролдоно уу.')
+  }
+}
+
 export async function removeArticle(id: number): Promise<Result> {
   const me = await requireStaff()
   if (me.role !== 'owner') return { ok: false, error: 'Зөвхөн сайтын эзэн устгана. Та ноорог болгож нууж болно.' }
@@ -73,6 +90,23 @@ export async function saveFront(ids: number[]): Promise<Result> {
     return { ok: true }
   } catch (e) {
     return fail(e, 'Хадгалж чадсангүй. Дахин оролдоно уу.')
+  }
+}
+
+/** The photo is copied into this site's own storage: a link to someone else's server can die or change. */
+export async function photoFromUrl(link: string): Promise<Result<{ url: string }>> {
+  const me = await requireStaff()
+  if (typeof link !== 'string' || link.length > 2000 || !photoLink(link)) return { ok: false, error: 'https:// гэж эхэлсэн зургийн холбоос оруулна уу.' }
+  let bytes: Uint8Array
+  try {
+    bytes = await readPhoto(link)
+  } catch (e) {
+    return fail(e, 'Энэ холбоосоос зураг татаж чадсангүй. Зураг дээр баруун товч дараад «Copy image address» авах, эсвэл зургаа хуулаад Ctrl+V дарна уу.')
+  }
+  try {
+    return { ok: true, url: await me.store.upload(bytes, 'image/jpeg') }
+  } catch (e) {
+    return fail(e, 'Зураг хадгалж чадсангүй. Дахин оролдоно уу.')
   }
 }
 
