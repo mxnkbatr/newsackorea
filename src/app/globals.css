@@ -15,7 +15,7 @@
   --font: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--page); -webkit-text-size-adjust: 100%; scroll-padding-top: var(--bar); }
+html { overscroll-behavior-y: none; background: var(--page); -webkit-text-size-adjust: 100%; scroll-padding-top: var(--bar); }
 body { margin: 0; display: flex; flex-direction: column; min-height: 100svh; font: 400 1rem/1.6 var(--font); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 /* Fixed layer: iOS ignores background-attachment: fixed */
 body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 120% 55% at 0% 0%, #ffc9cc, transparent 70%), radial-gradient(ellipse 120% 65% at 100% 100%, #ffe3ea, transparent 72%), linear-gradient(160deg, #fff0f1, #fff7f8 50%, #fdf1f4); }
@@ -298,6 +298,9 @@ html:has(.finder[open]) { overflow: hidden; }
   :root { --bar: 54px; --r: 20px; }
   body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   .wrap { width: calc(100% - 1.25rem); }
+  /* Fixed, not sticky: a phone's bounce and pull cannot move it */
+  .top:has(.burger) { position: fixed; inset: 0 0 auto; }
+  .top:has(.burger) ~ #main { margin-top: var(--bar); }
   .top-in { grid-template-columns: 1fr auto; }
   .bar, .hot, .stage { display: none; }
   .brand { gap: 0.55rem; font-size: 1.02rem; }
@@ -309,10 +312,18 @@ html:has(.finder[open]) { overflow: hidden; }
   .burger { display: grid; place-content: center; gap: 3px; padding: 0; }
   .burger span { width: 14px; height: 1.75px; border-radius: 9px; background: var(--ink); }
 
-  .menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: calc(env(safe-area-inset-top) + 0.5rem) 1.15rem 1.4rem; border: 0; overflow: auto; background: radial-gradient(ellipse 120% 55% at 0% 0%, #ffc9cc, transparent 70%), linear-gradient(160deg, #fff0f1, #fff7f8 50%, #fdf1f4); color: var(--ink); animation: menu-open 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 1.15rem 1.4rem; border: 0; overflow: auto; background: radial-gradient(ellipse 120% 55% at 0% 0%, #ffc9cc, transparent 70%), linear-gradient(160deg, #fff0f1, #fff7f8 50%, #fdf1f4); color: var(--ink); animation: menu-open 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .menu::backdrop { background: none; }
-  .menu-top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
-  .menu-close { width: 44px; height: 44px; margin-right: -0.7rem; border: 0; background: none; font-size: 1.3rem; line-height: 1; }
+  .menu canvas { display: none; position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  .menu:focus { outline: none; }
+  .menu[data-film] { background: none; animation: none; }
+  .menu[data-film] canvas { display: block; }
+  .menu[data-leaving] > :not(canvas, .menu-top) { opacity: 0; transition: opacity 0.16s; }
+  /* Lies exactly over the header, so only the smoke moves */
+  .menu-top { display: flex; align-items: center; justify-content: space-between; height: calc(var(--bar) + 1px); padding-bottom: 1px; margin: 0 -0.525rem; }
+  .menu-close { position: relative; width: 44px; height: 44px; margin-right: calc(0.18rem - 2px); padding: 0; border: 0; border-radius: 50%; background: none; }
+  .menu-close span { position: absolute; top: calc(50% - 1px); left: calc(50% - 9px); width: 18px; height: 2px; border-radius: 9px; background: var(--ink); rotate: 45deg; }
+  .menu-close span + span { rotate: -45deg; }
   .menu-search { display: flex; align-items: center; justify-content: space-between; min-height: 50px; margin: 1.1rem 0 0.6rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--soft); }
   .menu-search svg { width: 18px; height: 18px; }
   .menu nav a { display: block; padding: 0.95rem 0.1rem; border-bottom: 1px solid var(--line); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }

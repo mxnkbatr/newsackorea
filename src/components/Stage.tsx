@@ -1,8 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-
-const VERT = `#version 300 es
-in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`
+import { openFilm } from '@/lib/film'
 
 /**
  * One shot, drawn from nothing: a white studio, lamps through fog, red smoke, and a microphone close to the camera.
@@ -107,7 +105,7 @@ void main(){
 /** newsac.mn's stage as a living shot. The <picture> inside stays for no script, no WebGL, slow machines and reduced motion. */
 export function Stage({ children }: { children: React.ReactNode }) {
   const box = useRef<HTMLElement>(null)
-  const film = useRef<HTMLCanvasElement>(null)
+  const screen = useRef<HTMLCanvasElement>(null)
 
   // The bar lies over the picture until the page moves on
   useEffect(() => {
@@ -120,10 +118,11 @@ export function Stage({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const el = box.current!
-    const canvas = film.current!
+    const canvas = screen.current!
     if (!matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches) return
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' })
-    if (!gl) return
+    const film = openFilm(canvas, FRAG, ['size', 'look', 't', 'push'], { alpha: false, powerPreference: 'high-performance' })
+    if (!film) return
+    const { gl, u } = film
     let raf = 0
     let over = false
     let visible = true
@@ -132,20 +131,6 @@ export function Stage({ children }: { children: React.ReactNode }) {
 
     const begin = () => {
       if (over) return
-      const make = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s }
-      const prog = gl.createProgram()!
-      gl.attachShader(prog, make(gl.VERTEX_SHADER, VERT))
-      gl.attachShader(prog, make(gl.FRAGMENT_SHADER, FRAG))
-      gl.linkProgram(prog)
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return console.warn('stage', gl.getProgramInfoLog(prog))
-      gl.useProgram(prog)
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-      const a = gl.getAttribLocation(prog, 'a')
-      gl.enableVertexAttribArray(a)
-      gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0)
-      const u = Object.fromEntries(['size', 'look', 't', 'push'].map((n) => [n, gl.getUniformLocation(prog, n)]))
-
       // Pixels drawn, lowered when the machine cannot keep up
       let most = 1_500_000
       let t = 0
@@ -214,7 +199,7 @@ export function Stage({ children }: { children: React.ReactNode }) {
   return (
     <section ref={box} className="stage" aria-label="Newsac Korea">
       {children}
-      <canvas ref={film} aria-hidden="true" />
+      <canvas ref={screen} aria-hidden="true" />
     </section>
   )
 }
