@@ -127,7 +127,7 @@ function Viewer({ groups, start, onSeen, onClose }: { groups: RingGroup[]; start
       <button type="button" className="stories-next" aria-label="다음" onClick={() => tap(1)} />
       <div className="stories-text">
         <h2>{slide.title}</h2>
-        <Link href={`/news/${slide.id}`} onClick={(e) => { e.preventDefault(); haptic(16); onClose(); router.push(`/news/${slide.id}`) }}>기사 보기</Link>
+        <Link href={`/news/${slide.id}`} onClick={(e) => { e.preventDefault(); haptic(16); onClose(); router.push(`/news/${slide.id}`, { transitionTypes: ['push'] }) }}>기사 보기</Link>
       </div>
     </dialog>
   )

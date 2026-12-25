@@ -27,6 +27,10 @@ html[data-intro=play] :is(.stage p span, .stage a, .featured, .rings a, .dock, .
 .page-flash { position: fixed; inset: 0; z-index: 90; pointer-events: none; transform-origin: top; background: linear-gradient(180deg, var(--red), transparent 70%); opacity: 0; }
 .page-flash.run { animation: page-flash 0.55s var(--ease); }
 #main.run { animation: page-in 0.42s var(--ease) backwards; }
+.going { position: fixed; z-index: 95; inset: 0 0 auto; height: 3px; overflow: hidden; opacity: 0; pointer-events: none; }
+.going::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--red), var(--rose), transparent); transform: translateX(-100%); }
+html[data-going] .going { opacity: 1; transition: opacity 0.2s; }
+html[data-going] .going::before { animation: going 1.1s ease-in-out infinite; }
 .cursor-glow { display: none; }
 
 /* Sections rise as they scroll in; their stories follow one after another */
@@ -65,6 +69,20 @@ html[data-intro=play] :is(.stage p span, .stage a, .featured, .rings a, .dock, .
   .page-flash { inset: var(--bar) 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--red), var(--rose)); }
   .page-flash.run { animation: page-line 0.45s var(--ease); }
 
+  .page-flash.pop { animation: none; }
+  #main.pop { animation: page-pop 0.42s var(--ease) backwards; }
+  /* A story comes in over the page, from the right. The header and the menu stay where they are. */
+  html[data-push] .top { view-transition-name: site-top; }
+  html[data-push] .dock { view-transition-name: site-dock; }
+  ::view-transition-group(site-top), ::view-transition-group(site-dock) { z-index: 2; }
+  ::view-transition-old(.push), ::view-transition-new(.push) { mix-blend-mode: normal; animation: push-in 0.44s cubic-bezier(0.32, 0.72, 0, 1) both; }
+  ::view-transition-new(.push) { background: var(--page); box-shadow: 0 0 40px rgb(60 20 20 / 0.22); }
+  ::view-transition-old(.push) { animation-name: push-out; }
+  .dock { transition: transform 0.4s var(--ease); }
+  .dock[data-away=true] { transform: translateY(calc(130% + env(safe-area-inset-bottom))); }
+  .back:active, .top-share:active, .burger:active, .top-search:active, .tabs a:active { transform: scale(0.9); }
+  .install { animation: menu-row 0.45s 0.56s var(--ease-out) backwards; }
+
   .featured { animation: fade-from 0.6s ease-out backwards; }
   .featured-line, .featured h2 { animation: rise-from 0.8s 0.12s var(--ease-out) backwards; }
   .featured a:not([aria-hidden=true]) img { animation: cine-zoom 7s var(--ease) both; }
@@ -99,6 +117,10 @@ html[data-intro=play] :is(.stage p span, .stage a, .featured, .rings a, .dock, .
 @keyframes page-flash { from { opacity: 0.5; transform: none; } to { opacity: 0; transform: scaleY(0.2); } }
 @keyframes page-line { 0% { opacity: 1; transform: scaleX(0); transform-origin: left; } 70% { opacity: 1; transform: none; transform-origin: left; } 100% { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes page-pop { from { opacity: 0.4; transform: translateX(-24%); } }
+@keyframes push-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes push-out { from { transform: none; } to { transform: translateX(-26%); filter: brightness(0.9); } }
+@keyframes going { to { transform: translateX(100%); } }
 @keyframes focus-pull { from { opacity: 0; filter: blur(22px); transform: scale(1.12); } }
 @keyframes cine-zoom { from { transform: scale(1.03); } to { transform: scale(1.12) translate(-1.2%, 0.8%); } }
 @keyframes ring-in { from { opacity: 0; transform: scale(0.8); } }
@@ -107,4 +129,8 @@ html[data-intro=play] :is(.stage p span, .stage a, .featured, .rings a, .dock, .
 @keyframes dock-pop { from { transform: scale(0.86); } 60% { transform: scale(1.1); } }
 @keyframes menu-cross { from { rotate: 0deg; } }
 @keyframes menu-row { from { opacity: 0; transform: translateY(26px); } }
-@media (prefers-reduced-motion: reduce) { .page-flash, .cursor-glow { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-flash, .cursor-glow { display: none; }
+  .going::before { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

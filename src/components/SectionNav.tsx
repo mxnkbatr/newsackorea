@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES, DOCK, categoryLabel } from '@/lib/config'
 import { haptic } from '@/lib/haptic'
 import { Mark } from './Mark'
@@ -51,10 +51,31 @@ export function Tabs({ slug }: { slug: string }) {
 /** The phone's floating menu: home and four sections, the rest is in the menu. A soft pill slides to the open one. */
 export function Dock() {
   const here = useHere()
-  const home = usePathname() === '/'
+  const path = usePathname()
+  const home = path === '/'
+  // While a story is being read the menu steps aside; scrolling back up brings it out
+  const [away, setAway] = useState(false)
+  useEffect(() => {
+    if (!path.startsWith('/news/')) return
+    let last = scrollY
+    const scroll = () => {
+      const y = scrollY
+      if (Math.abs(y - last) < 8) return
+      setAway(y > last && y > 160)
+      last = y
+    }
+    addEventListener('scroll', scroll, { passive: true })
+    return () => { removeEventListener('scroll', scroll); setAway(false) }
+  }, [path])
   const at = home ? 0 : DOCK.findIndex((slug) => here(slug)) + 1
   return (
-    <nav className="dock" aria-label="섹션 바로가기" data-off={!home && !at} style={{ '--at': at } as React.CSSProperties} onClick={() => haptic()}>
+    <nav className="dock" aria-label="섹션 바로가기" data-off={!home && !at} data-away={away} style={{ '--at': at } as React.CSSProperties} onClickCapture={(e) => {
+      haptic()
+      // The open one again: back to the top, as in any app
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !(e.target as Element).closest('a[aria-current]')) return
+      e.preventDefault()
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    }}>
       <Link href="/" aria-current={home ? 'page' : undefined}>
         <span className="dock-icon"><Mark className="mark" /></span>홈
       </Link>

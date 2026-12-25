@@ -10,17 +10,57 @@ export function Effects() {
   const flash = useRef<HTMLDivElement>(null)
   const glow = useRef<HTMLDivElement>(null)
   const last = useRef(path)
+  const popped = useRef(false)
+  const arrived = useRef(() => {})
+
+  // A tap answers at once: a red line runs until the page is there, however slow the connection
+  useEffect(() => {
+    const root = document.documentElement
+    let slow: ReturnType<typeof setTimeout> | undefined
+    const click = (e: MouseEvent) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="/"]:not([target])')
+      if (!link || link.pathname === location.pathname || link.pathname.endsWith('.xml') || link.pathname === '/search') return
+      if (link.pathname.startsWith('/news/')) root.dataset.push = ''
+      clearTimeout(slow)
+      slow = setTimeout(() => {
+        root.dataset.going = ''
+        slow = setTimeout(() => { delete root.dataset.going; delete root.dataset.push }, 20_000)
+      }, 140)
+    }
+    const back = () => { popped.current = true }
+    const stop = () => { clearTimeout(slow); delete root.dataset.going }
+    document.addEventListener('click', click, true)
+    addEventListener('popstate', back, true) // ahead of the router, which changes the page during this very event
+    arrived.current = stop
+    return () => { document.removeEventListener('click', click, true); removeEventListener('popstate', back, true); stop() }
+  }, [])
 
   useEffect(() => {
     if (last.current === path) return
     last.current = path
+    arrived.current()
+    const root = document.documentElement
+    const pop = 'pop' in root.dataset
+    const slides = 'push' in root.dataset && 'startViewTransition' in document && matchMedia('(max-width: 760px)').matches
+    // The phone's own swipe back has already moved the page
+    const still = popped.current && !pop
+    popped.current = false
+    delete root.dataset.pop
+    const t = setTimeout(() => delete root.dataset.push, 600)
+    if (slides || still) return () => clearTimeout(t)
     for (const el of [flash.current, document.getElementById('main')]) {
       if (!el) continue
-      el.classList.remove('run')
+      el.classList.remove('run', 'pop')
       void el.offsetWidth // restarts the animation
-      el.classList.add('run')
+      el.classList.add(pop ? 'pop' : 'run')
     }
+    return () => clearTimeout(t)
   }, [path])
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') navigator.serviceWorker?.register('/sw.js').catch(() => {})
+  }, [])
 
   useEffect(() => {
     const el = glow.current
@@ -79,6 +119,7 @@ export function Effects() {
   return (
     <>
       <div ref={flash} className="page-flash" aria-hidden="true" />
+      <div className="going" aria-hidden="true" />
       <div ref={glow} className="cursor-glow" aria-hidden="true" />
     </>
   )

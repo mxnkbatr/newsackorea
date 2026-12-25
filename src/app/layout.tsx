@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, locale: 'ko_KR', type: 'website' },
   twitter: { card: 'summary_large_image' },
   alternates: { types: { 'application/rss+xml': '/rss.xml' } },
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: 'default' },
 }
 
 /**
@@ -26,7 +27,10 @@ const FONT_SCRIPT = `(function(d){try{if(localStorage.getItem('font'))return}cat
 d.setAttribute('data-plain','');addEventListener('load',function(){if(performance.now()>5000)return;d.removeAttribute('data-plain');
 setTimeout(function(){document.fonts.ready.then(function(){try{localStorage.setItem('font','1')}catch(e){}})},500)})})(document.documentElement)`
 
-export const viewport: Viewport = { themeColor: '#fff5f6', colorScheme: 'light' }
+/** Android offers the install before React is there: the menu shows it later (Install.tsx) */
+const INSTALL_SCRIPT = `addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.nkInstall=e})`
+
+export const viewport: Viewport = { themeColor: '#fff5f6', colorScheme: 'light', viewportFit: 'cover' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -35,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script dangerouslySetInnerHTML={{ __html: FONT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />
         {children}
       </body>
     </html>

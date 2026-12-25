@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>오프라인 | Newsac Korea</title>
+<style>
+  body { margin: 0; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 0.6rem; padding: 1.5rem; box-sizing: border-box; text-align: center; word-break: keep-all; font: 400 1rem/1.6 -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #17161a; background: radial-gradient(ellipse 120% 55% at 0% 0%, #ffc9cc, transparent 70%), linear-gradient(160deg, #fff0f1, #fff7f8 50%, #fdf1f4); }
+  svg { width: 84px; height: 84px; border-radius: 26%; margin-bottom: 0.8rem; box-shadow: 0 18px 44px rgb(227 27 35 / 0.32); }
+  h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.03em; }
+  p { margin: 0; color: #55525a; }
+  button { min-height: 50px; margin-top: 1rem; padding: 0 1.8rem; border: 0; border-radius: 25px; background: #e31b23; color: #fff; font: inherit; font-weight: 700; }
+</style>
+<svg viewBox="0 0 1440 1440" aria-hidden="true"><path d="M0 0h1440v1440H0z" fill="#e31b23"/><path d="M803 364V472L1043 335V784A323 323 0 1 1 558.5 504.3Z" fill="#fff"/><path d="M851 593V861A155 155 0 1 1 618.5 726.8Z" fill="#e31b23"/></svg>
+<h1>인터넷에 연결되어 있지 않습니다</h1>
+<p>연결되면 자동으로 다시 불러옵니다.</p>
+<button type="button" onclick="location.reload()">다시 시도</button>
+<script>addEventListener('online', function () { location.reload() })</script>
+</html>

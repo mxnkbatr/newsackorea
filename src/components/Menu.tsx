@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES, SITE } from '@/lib/config'
 import { openFilm } from '@/lib/film'
 import { haptic } from '@/lib/haptic'
+import { Install } from './Install'
 import { Mark } from './Mark'
 
 /** Red smoke bursts from the button, rolls over the screen and leaves the menu's paper behind it */
@@ -132,6 +133,7 @@ export function Menu() {
             <Link key={c.slug} href={`/section/${c.slug}`} style={{ '--i': i } as React.CSSProperties} aria-current={path.startsWith(`/section/${c.slug}`) ? 'page' : undefined} onClick={close}>{c.label}</Link>
           ))}
         </nav>
+        {open && <Install />}
       </dialog>
     </>
   )

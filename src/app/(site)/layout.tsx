@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { Effects } from '@/components/Effects'
 import { Mark } from '@/components/Mark'
 import { Menu } from '@/components/Menu'
+import { Page } from '@/components/Page'
+import { Back, HeadShare } from '@/components/PhoneBar'
 import { Bar, Dock } from '@/components/SectionNav'
 import { SearchBox } from '@/components/SearchBox'
 import { Splash } from '@/components/Splash'
@@ -28,15 +30,16 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <a className="skip" href="#main">본문으로 건너뛰기</a>
       <header className="top">
         <div className="wrap top-in">
-          <Brand />
+          <div className="top-left"><Back /><Brand /></div>
           <Bar />
           <div className="tools">
             <Link href="/search" className="top-search" aria-label="검색"><SearchIcon /></Link>
+            <HeadShare />
             <Menu />
           </div>
         </div>
       </header>
-      <main id="main">{children}</main>
+      <Page>{children}</Page>
       <footer className="foot">
         <div className="wrap foot-in">
           <div>

@@ -29,7 +29,7 @@ const Time = ({ story }: { story: ArticleCard }) =>
 /** Headline on the photo: hot three, the big "latest" story */
 export function Over({ story, sizes, summary, as: H = 'h3' }: { story: ArticleCard; sizes: string; summary?: boolean; as?: Heading }) {
   return (
-    <Link href={`/news/${story.id}`} className="over">
+    <Link href={`/news/${story.id}`} transitionTypes={['push']} className="over">
       <Photo story={story} sizes={sizes} />
       <span className="over-text">
         <span className="tag">{categoryLabel(story.category)}</span>
@@ -43,7 +43,7 @@ export function Over({ story, sizes, summary, as: H = 'h3' }: { story: ArticleCa
 /** Small photo beside the headline */
 export function Row({ story, summary }: { story: ArticleCard; summary?: boolean }) {
   return (
-    <Link href={`/news/${story.id}`} className="row">
+    <Link href={`/news/${story.id}`} transitionTypes={['push']} className="row">
       <Photo story={story} sizes={summary ? '(max-width: 760px) 80px, 216px' : '(max-width: 760px) 80px, 120px'} />
       <span className="row-text">
         <span className="tag">{categoryLabel(story.category)}</span>
@@ -58,7 +58,7 @@ export function Row({ story, summary }: { story: ArticleCard; summary?: boolean 
 /** Photo on top, words under it */
 export function Card({ story, summary, lead, as: H = 'h3' }: { story: ArticleCard; summary?: boolean; lead?: boolean; as?: Heading }) {
   return (
-    <Link href={`/news/${story.id}`} className="card" data-lead={lead || undefined}>
+    <Link href={`/news/${story.id}`} transitionTypes={['push']} className="card" data-lead={lead || undefined}>
       <Photo story={story} sizes={lead ? '(max-width: 760px) 100vw, 420px' : summary ? '(max-width: 760px) 80px, 420px' : '(max-width: 760px) 72vw, 310px'} />
       <span className="card-text">
         <span className="tag">{categoryLabel(story.category)}</span>

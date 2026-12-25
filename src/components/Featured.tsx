@@ -30,7 +30,7 @@ export function Featured({ slides }: { slides: Slide[] }) {
     <section className="featured" aria-label="주요 뉴스" onTouchStart={() => { setAuto(false); setRest(true) }} onFocus={() => { setAuto(false); setRest(true) }}>
       <div className="featured-track" ref={track} onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
         {slides.map((s, i) => (
-          <Link key={s.id} href={`/news/${s.id}`} aria-hidden={i !== at} tabIndex={i === at ? 0 : -1}>
+          <Link key={s.id} href={`/news/${s.id}`} transitionTypes={['push']} aria-hidden={i !== at} tabIndex={i === at ? 0 : -1}>
             <span className={s.cover ? 'photo' : 'photo is-plain'}>{s.cover && (i === 0 || rest) && <Image src={s.cover} alt="" fill sizes="100vw" fetchPriority={i === 0 ? 'high' : undefined} onLoad={() => setRest(true)} onError={() => setRest(true)} />}</span>
             <span className="featured-line"><span className="tag">{s.label}</span><time>{s.time}</time></span>
             <h2>{s.title}</h2>
