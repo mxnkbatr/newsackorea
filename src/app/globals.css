@@ -86,7 +86,7 @@ main { flex: 1 0 auto; }
 .stage canvas[data-on] { opacity: 1; }
 .stage:has(canvas[data-on]) img { opacity: 0; transition: opacity 0.4s 0.4s; }
 .stage .wrap { padding-bottom: clamp(3rem, 8vh, 5.5rem); opacity: calc(1 - var(--push, 0) * 1.7); transform: translateY(calc(var(--push, 0) * -70px)); }
-.stage p { display: flex; column-gap: 0.24em; white-space: nowrap; font-size: clamp(3.4rem, 7.2vw, 8.6rem); font-weight: 900; letter-spacing: -0.06em; line-height: 1.02; }
+.stage p { display: flex; column-gap: 0.24em; white-space: nowrap; font-size: clamp(2.9rem, 5.9vw, 6.3rem); font-weight: 900; letter-spacing: -0.06em; line-height: 1.02; }
 /* The bar lies over the picture. Only with scripts, which bring its glass back further down */
 @media (min-width: 761px) {
   html[data-js] .stage { height: calc(100svh + 1px); margin-top: calc(-1 * var(--bar) - 1px); }
@@ -122,31 +122,23 @@ main { flex: 1 0 auto; }
 .fresh > :first-child h3 { font-size: 1.65rem; }
 .fresh[data-n="1"] { grid-template: 1fr / 1fr; }
 .fresh[data-n="1"] > * { grid-row: auto; }
-.row { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 1.1rem; padding: 0.95rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); transition: border-color 0.2s; }
-.row .photo { aspect-ratio: 1; border-radius: 14px; }
+.row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 1rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); transition: border-color 0.25s; }
+.row .photo { aspect-ratio: 5 / 4; border-radius: 14px; }
 .row-text { display: grid; gap: 0.25rem; }
 .row h3 { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: 1.08rem; font-weight: 750; line-height: 1.38; }
 
 .rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
-.card { display: flex; flex-direction: column; padding: 0.65rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); transition: border-color 0.2s; }
-.card:hover, .row:hover { border-color: var(--red); }
-.card .photo { aspect-ratio: 8 / 5; border-radius: 15px; }
+.card { position: relative; display: flex; flex-direction: column; padding: 0.6rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); transition: border-color 0.25s; }
+.card:hover, .row:hover { border-color: rgb(227 27 35 / 0.45); }
+.card .photo { aspect-ratio: 8 / 5; border-radius: 16px; }
 .card-text { display: grid; gap: 0.35rem; padding: 0.9rem 0.45rem 0.55rem; }
 .card h2, .card h3 { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: 1.12rem; font-weight: 750; line-height: 1.4; }
 .card .sum { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 0.97rem; color: var(--soft); }
 .cards .card h2 { font-size: 1.25rem; }
 /* The section as a white chip on the photo */
-.rail .card { position: relative; }
-.rail .card .tag { position: absolute; left: 1.2rem; top: 1.2rem; z-index: 1; padding: 0.25rem 0.75rem; border-radius: 999px; background: rgb(255 255 255 / 0.94); color: var(--ink); font-size: 0.76rem; }
+.card .tag { position: absolute; left: 1.2rem; top: 1.2rem; z-index: 1; line-height: 1.5; padding: 0.25rem 0.75rem; border-radius: 999px; background: rgb(255 255 255 / 0.94); color: var(--ink); font-size: 0.76rem; }
 .phone-top, .tabs { display: none; }
-
-@media (min-width: 761px) {
-  /* List pages: the photo reaches the card's edges */
-  .cards .card { padding: 0; overflow: hidden; }
-  .cards .card .photo { border-radius: 0; }
-  .cards .card-text { padding: 1.1rem 1.15rem 1.25rem; }
-}
 
 /* Section and search */
 .page-head { border-bottom: 1px solid var(--line); }
@@ -367,40 +359,35 @@ html:has(.finder[open]) { overflow: hidden; }
   .head { align-items: center; padding-bottom: 0.7rem; }
   .head h2 { font-size: 1.65rem; font-weight: 900; line-height: 1.15; }
   .head a { padding: 0.75rem 0.15rem; font-size: 0.86rem; line-height: 1.25; color: var(--red-text); }
-  /* Lists without boxes: words first, photo on the right */
-  .fresh { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* newsac's "latest" list: one white panel, photo on the left */
+  .fresh { grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
   .fresh > .over { display: none; }
   .fresh > .over + .row { display: grid; }
-  .row { grid-template-columns: 1fr 96px; gap: 1rem; padding: 0.95rem 0; border: 0; border-radius: 0; background: none; }
-  .row + .row { border-top: 1px solid var(--line); }
-  .row .photo { order: 2; border-radius: 18px; }
+  .row { grid-template-columns: 76px minmax(0, 1fr); gap: 0.8rem; padding: 0.75rem 0.8rem; }
+  .fresh .row { border: 0; border-radius: 0; }
+  .fresh .row + .row { border-top: 1px solid var(--line); }
+  .row .photo { aspect-ratio: 1; border-radius: 12px; }
   .row-text { gap: 0.28rem; }
   .row .tag { font-size: 0.74rem; line-height: 1.25; }
-  .row h3 { -webkit-line-clamp: 3; font-size: 1.06rem; line-height: 1.34; letter-spacing: -0.03em; }
+  .row h3 { -webkit-line-clamp: 2; font-size: 1rem; line-height: 1.34; letter-spacing: -0.03em; }
   .row time, .card time { font-size: 0.78rem; line-height: 1.25; }
   .rail { display: flex; gap: 0.75rem; margin-inline: -1rem; padding-inline: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; scrollbar-width: none; }
-  /* Posters: the photo is the card */
-  .rail .card, .cards .card[data-lead] { position: relative; isolation: isolate; display: flex; justify-content: flex-end; overflow: hidden; padding: 0; border: 0; border-radius: 26px; background: #3a3234; color: #fff; }
-  .rail .card { flex: 0 0 64%; aspect-ratio: 3 / 4; scroll-snap-align: start; }
-  .cards .card[data-lead] { aspect-ratio: 4 / 5; max-height: 66svh; margin-bottom: 0.5rem; border-radius: 30px; }
-  .rail .card .photo, .cards .card[data-lead] .photo { position: absolute; z-index: -1; inset: 0; aspect-ratio: auto; border-radius: 0; }
-  .rail .card .photo::after, .cards .card[data-lead] .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 6 8 / 0.86), rgb(20 6 8 / 0.5) 34%, transparent 64%); }
-  .rail .card .tag { left: 0.8rem; top: 0.8rem; }
-  .rail .card-text { padding: 0 1rem 1rem; }
-  .rail .card h3 { -webkit-line-clamp: 3; font-size: 1.12rem; font-weight: 800; line-height: 1.3; }
-  .rail .card time, .cards .card[data-lead] time { color: #efe3e4; }
-  .rail .photo-none, .cards .card[data-lead] .photo-none { height: 30%; margin-top: 26%; }
-  .cards { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .cards .card { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 1rem; padding: 0.95rem 0; border: 0; border-radius: 0; background: none; }
-  .cards .card + .card:not([data-lead] + *) { border-top: 1px solid var(--line); }
-  .cards .card .photo { order: 2; aspect-ratio: 1; border-radius: 18px; }
-  .cards .card-text { gap: 0.3rem; padding: 0; }
-  .cards .card .tag { font-size: 0.76rem; line-height: 1.25; }
-  .cards .card :is(h2, h3) { -webkit-line-clamp: 3; font-size: 1.08rem; font-weight: 750; line-height: 1.34; letter-spacing: -0.03em; }
-  .cards .card .sum { display: none; }
-  .cards .card[data-lead] .card-text { gap: 0.45rem; padding: 0 1.2rem 1.25rem; }
-  .cards .card[data-lead] .tag { color: #ff8a90; font-size: 0.82rem; }
-  .cards .card[data-lead] h2 { font-size: 1.65rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.045em; text-wrap: balance; }
+  .rail .card { flex: 0 0 72%; padding: 0.5rem 0.5rem 0.8rem; border-radius: 20px; scroll-snap-align: start; }
+  .rail .card .photo { border-radius: 14px; }
+  .rail .card .tag { left: 1rem; top: 1rem; font-size: 0.72rem; }
+  .rail .card-text { gap: 0.3rem; padding: 0.7rem 0.3rem 0; }
+  .rail .card h3 { -webkit-line-clamp: 2; font-size: 1.02rem; line-height: 1.34; }
+  /* Section lists: the first story as a big card, the rest in small ones with the photo on the left */
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  .cards .card:not([data-lead]) { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 0.8rem; padding: 0.6rem; border-radius: 18px; }
+  .cards .card:not([data-lead]) .photo { aspect-ratio: 1; border-radius: 12px; }
+  .cards .card:not([data-lead]) .card-text { gap: 0.2rem; padding: 0; }
+  .cards .card:not([data-lead]) .tag { position: static; padding: 0; background: none; color: var(--red-text); font-size: 0.74rem; line-height: 1.25; }
+  .cards .card:not([data-lead]) h2 { -webkit-line-clamp: 2; font-size: 1rem; line-height: 1.34; }
+  .cards .card:not([data-lead]) .sum { display: none; }
+  .cards .card[data-lead] { padding: 0.65rem; }
+  .cards .card[data-lead] h2 { font-size: 1.3rem; font-weight: 800; line-height: 1.3; }
+  .cards .card[data-lead] .sum { font-size: 0.92rem; line-height: 1.5; }
   .page-head { border: 0; }
   .tabs { position: sticky; z-index: 20; top: calc(var(--bar) + 1px); display: flex; gap: 0.4rem; padding: 0.55rem 1rem; overflow-x: auto; scrollbar-width: none; }
   .tabs a { flex: none; display: flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid rgb(23 22 26 / 0.06); border-radius: 20px; background: rgb(255 250 251 / 0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-size: 0.9rem; font-weight: 700; color: #3d393a; }
@@ -421,11 +408,11 @@ html:has(.finder[open]) { overflow: hidden; }
   .stand { padding-top: 1.7rem; font-size: 1.05rem; }
   .body { font-size: 1.04rem; line-height: 1.8; }
   .body > * + * { margin-top: 1.2rem; }
-  .others { gap: 0; margin-top: 2.4rem; padding-top: 1.6rem; }
+  .others { gap: 0.7rem; margin-top: 2.4rem; padding-top: 1.6rem; }
   .others .head h2 { font-size: 1.3rem; }
-  .others .row { grid-template-columns: 1fr 96px; align-items: center; border-radius: 0; }
-  .others .row .photo { aspect-ratio: 1; border-radius: 18px; }
-  .others .row h3 { font-size: 1.06rem; }
+  .others .row { grid-template-columns: 76px minmax(0, 1fr); align-items: center; border-radius: 18px; padding: 0.6rem; }
+  .others .row .photo { aspect-ratio: 1; border-radius: 12px; }
+  .others .row h3 { font-size: 1rem; }
   .others .sum { display: none; }
   /* The menus already list everything the footer does */
   .foot { margin-top: 2.5rem; }

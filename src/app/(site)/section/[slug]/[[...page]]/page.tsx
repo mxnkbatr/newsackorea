@@ -34,7 +34,7 @@ export default async function Section({ params }: Props) {
       <div className="page-head">
         <div className="wrap">
           <h1>{label}</h1>
-          <p>{slug === 'latest' ? '연예부터 몽골까지, 가장 새로운 소식' : CATEGORIES.find((c) => c.slug === slug)!.about}</p>
+          <p>{slug === 'latest' ? 'K-드라마부터 몽골까지, 가장 새로운 소식' : CATEGORIES.find((c) => c.slug === slug)!.about}</p>
         </div>
       </div>
       <Tabs slug={slug} />

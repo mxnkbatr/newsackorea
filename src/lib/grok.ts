@@ -1,4 +1,4 @@
-import { CATEGORIES } from './config'
+import { CATEGORIES, categoryLabel } from './config'
 
 /** A story in the form the Grok bots are asked to answer in (see grok-prompt.ts), read into the desk's own fields. */
 export type GrokStory = {
@@ -49,7 +49,8 @@ export function parseGrok(text: string): { story: GrokStory; stop: string[]; loo
   const of = (f: Field) => (got[f] ?? []).join('\n')
   const one = (f: Field) => none(rows(of(f)).join(' '))
 
-  const said = of('category').toLowerCase()
+  // The bots still know the drama section by its older name
+  const said = of('category').toLowerCase().replace(/연예|드라마|k-?\s?drama/g, categoryLabel('entertainment').toLowerCase())
   const at = CATEGORIES.map((c) => ({ slug: c.slug as string, i: said.indexOf(c.label.toLowerCase()) })).filter((c) => c.i >= 0).sort((a, b) => a.i - b.i)
   const body = plain(of('body')).replace(/\n{3,}/g, '\n\n')
   const hook = rows(of('hook')).flatMap((l) => l.split(/\s+\/\s+/)).join('\n')

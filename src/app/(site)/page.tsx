@@ -74,7 +74,7 @@ export default async function Home() {
           <img src="/stage-white.webp" alt="" width={1920} height={1080} fetchPriority="high" />
         </picture>
         <div className="wrap">
-          <p>{['연예.', 'K-POP.', '힙합.'].map((w) => <span key={w}>{w} </span>)}</p>
+          <p>{['K-드라마.', 'K-POP.', '힙합.'].map((w) => <span key={w}>{w} </span>)}</p>
           <Link href="/section/latest">뉴스 보기</Link>
         </div>
       </Stage>

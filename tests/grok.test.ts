@@ -36,6 +36,9 @@ it('reads a clean answer', () => {
     links: ['https://a.example/1', 'https://b.example/2?x=1'],
   })
 })
+it('knows the drama section by its new and older names', () => {
+  for (const name of ['K-드라마', '드라마', 'K-drama', '연예']) expect(parseGrok(ANSWER.replace('АНГИЛАЛ: K-POP', `АНГИЛАЛ: ${name}`)).story.category).toBe('entertainment')
+})
 it('reads the same answer through chat formatting', () => {
   const messy = 'Бэлэн боллоо!\n```\n' + ANSWER.split('\n').map((l) => l.replace(/^([А-ЯӨҮA-Z /]+)(:)/, '**$1 (зааврын дагуу)$2**')).join('\r\n').replace('첫 문단이다.', '첫 **문단**이다.[[1]](https://a.example/1)').replace('https://a.example/1\r', '1. [기사](https://a.example/1)\r') + '\n```\nТаалагдсан уу?'
   expect(parseGrok(messy).story).toEqual(parseGrok(ANSWER).story)

@@ -5,12 +5,12 @@ export const SITE = {
   email: 'info@newsac.mn',
   partners: 'partnership@newsac.mn',
   instagram: 'https://www.instagram.com/newsackorea/',
-  description: '연예, K-POP, 힙합, 스타일, 스포츠와 몽골 소식을 전하는 Newsac Korea',
+  description: 'K-드라마, K-POP, 힙합, 스타일, 스포츠와 몽골 소식을 전하는 Newsac Korea',
 }
 
 /** Sections, in menu order. The slug is stored with each story, so rename labels freely but keep slugs. */
 export const CATEGORIES = [
-  { slug: 'entertainment', label: '연예', about: '드라마, 예능, 영화와 지금 화제인 스타 소식' },
+  { slug: 'entertainment', label: 'K-드라마', about: '드라마와 OTT, 예능, 영화, 화제의 배우 소식' },
   { slug: 'kpop', label: 'K-POP', about: '컴백, 차트, 무대와 투어 소식' },
   { slug: 'hiphop', label: '힙합', about: '국내외 래퍼와 새 앨범, 공연 소식' },
   { slug: 'style', label: '스타일', about: '패션, 뷰티와 지금 뜨는 브랜드' },

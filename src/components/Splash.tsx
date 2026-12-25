@@ -17,7 +17,7 @@ export function Splash() {
         <div className="splash-mark">
           <span className="logo"><Mark className="mark" /></span>
           <strong>{[...NAME].map((c, i) => <span key={i} style={{ '--i': i } as React.CSSProperties}>{c}</span>)}</strong>
-          <small>연예, K-POP, 힙합</small>
+          <small>K-드라마, K-POP, 힙합</small>
         </div>
       </div>
     </div>

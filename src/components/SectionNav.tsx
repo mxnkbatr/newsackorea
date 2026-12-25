@@ -7,7 +7,8 @@ import { haptic } from '@/lib/haptic'
 import { Mark } from './Mark'
 
 const ICONS: Record<string, React.ReactNode> = {
-  entertainment: <path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8Z" />,
+  // A television
+  entertainment: <><rect x="3" y="7" width="18" height="13" rx="3" /><path d="m8 2.800 4 4.200 4-4.200M10.300 10.800v5.400l4.500-2.700Z" /></>,
   kpop: <><circle cx="7" cy="17.5" r="3" /><circle cx="17.5" cy="15.5" r="3" /><path d="M10 17.5V6l10.5-2v11.5" /></>,
   // A microphone, a T-shirt
   hiphop: <><rect x="9" y="2.5" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.500 0 0 0 13 0M12 17.5V21M8.500 21h7" /></>,
