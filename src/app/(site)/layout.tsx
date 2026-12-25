@@ -8,6 +8,7 @@ import { Bar, Dock } from '@/components/SectionNav'
 import { SearchBox } from '@/components/SearchBox'
 import { Splash } from '@/components/Splash'
 import { StoryOpen } from '@/components/StoryOpen'
+import { Tags } from '@/components/Tags'
 import { CATEGORIES, SITE } from '@/lib/config'
 
 const SearchIcon = () => (
@@ -71,6 +72,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SearchBox />
       <Effects />
       <StoryOpen />
+      <Tags />
     </>
   )
 }
